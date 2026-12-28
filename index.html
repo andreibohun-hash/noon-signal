@@ -73,22 +73,17 @@ button:disabled{cursor:default}
 .bar.danger{outline:2px solid #ff8248;animation:throb .72s ease-in-out infinite alternate}
 .metal,.tool{display:flex;align-items:center;justify-content:center;flex:none;position:relative;border-radius:17px;width:clamp(43px,12.4cqw,54px);height:clamp(43px,12.4cqw,54px)}
 .metal .ico{width:7.3cqw;height:7.3cqw;stroke-width:6px;stroke-linecap:round}
-#labels .tag{
-  position:absolute;display:flex;align-items:center;justify-content:center;gap:5px;transform:translate(-50%,-100%);
-  border:1.8px solid #18364a;padding:3px 9px 3px 5px;color:var(--snow);font-size:clamp(12px,3.3cqw,15px);
-  font-weight:1000;white-space:nowrap;border-radius:12px;background:#173248f0;box-shadow:0 3px 0 #0d25376b, inset 0 2px #ffffff20;
+#labels .chevron,#labels .edge{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.chevron{width:clamp(25px,7.8cqw,35px);filter:drop-shadow(0 2px 1px #64331e72)}
+.chevron svg{display:block;width:100%;animation:beckon .92s ease-in-out infinite alternate}
+@keyframes beckon{to{transform:translateY(-5px)}}
+.edge{
+  width:40px;height:40px;display:grid;place-items:center;background:linear-gradient(#ffe383,#ffb536);
+  border-radius:50%;border:2px solid #663a20;box-shadow:0 2px 0 #703f24a6,0 4px 8px #18354845,inset 0 2px #fff2bd
 }
-#labels .tag:before{content:'';position:absolute;inset:-8px}
-#labels .tag:after{content:'';position:absolute;bottom:-6px;left:calc(50% - 5px);width:10px;height:10px;background:#193348;transform:rotate(45deg);border-right:1px solid #193348;border-bottom:1px solid #193348}
-#labels .tag.goal{background:#ffcb54;color:#332415;border-color:#833d1b;box-shadow:inset 0 2px #fff3a7,0 2px 0 #88431f,0 4px 10px #2b2c3b4d}
-#labels .tag.goal:after{background:#ffcb54;border-color:#853d19;border-width:2px}
-#labels .tag.tiny{border-radius:50%;width:34px;height:34px;padding:3px}
-#labels .tag.tiny .ico{position:relative;z-index:2}
-#labels .tag.warning{background:#a1392b;border-color:#542324}
-#labels .tag.warning:after{background:#a1392b}
-#labels .tag.dead{filter:grayscale(.4);opacity:.83}
-#labels .tag.goal{animation:mark 2.3s ease-in-out infinite}
-@keyframes mark{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.edge i{position:absolute;inset:-1px;transform:rotate(var(--a));z-index:-1}
+.edge i:before,.edge i:after{content:"";position:absolute;right:-11px;top:9px;border-left:13px solid #633719;border-block:10px solid transparent}
+.edge i:after{right:-7px;top:12px;border-left:10px solid #ffbd3e;border-block-width:7px}
 @keyframes throb{from{filter:brightness(.91)}to{filter:brightness(1.32)}}
 @keyframes note{from{translate:0 9px;scale:.96}to{translate:0 0;scale:1}}
 @keyframes bounce{0%{scale:1}55%{scale:1.09;color:#ffdd79}100%{scale:1}}
@@ -106,7 +101,6 @@ button:disabled{cursor:default}
 #frame:has(#overlay:not([hidden])) #toast{bottom:unset;top:calc(var(--top) + 60px)}
 /* Лоток внизу — два предмета и одно большое действие. */
 #dock{left:0;right:0;bottom:0;padding:17px 3.65% calc(var(--bottom) + 3px);background:linear-gradient(transparent,rgba(19,47,63,.18) 68%,#15334851)}
-.tray{display:grid;grid-template-columns:18% 1fr 18%;align-items:center;gap:2.3cqw}
 .slot{display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;border-radius:19px;height:clamp(61px,17cqw,76px);gap:2px;padding:6px 0 3px;font-weight:1000;line-height:1;font-size:clamp(11px,3.06cqw,14px)}
 .slot .ico{height:9.55cqw;width:9.55cqw;filter:drop-shadow(0 2px 0 #101c2db5)}
 .slot span{white-space:nowrap}
@@ -120,24 +114,10 @@ button:disabled{cursor:default}
   box-shadow:inset 0 3px #fff0a2,inset 0 -3px #ea8e2b,0 3px #a35225,0 5px #62311c,0 7px 12px #1728393d}
 .action .ico{filter:drop-shadow(0 1px 0 #ffffff66)}
 .action:active,.slot:active,.secondary:active{translate:0 1px}
-.tray .action{height:clamp(61px,17cqw,76px);border-radius:20px;font-size:clamp(16px,4.65cqw,22px);padding:5px 8px;gap:1.45cqw}
-.tray .action .ico{width:8cqw;height:8cqw}
-.tray .action .words{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
-.tray .action small{font-size:clamp(11px,3cqw,14px);line-height:1.15;font-weight:900;color:#77471f;margin-top:3px}
-.action.cold{background:linear-gradient(#a2ede4,#64d1c1);color:#163d4b;border-color:#194856;box-shadow:inset 0 3px #daffef,inset 0 -3px #3fa6a2,0 4px #205864,0 6px #193649}
-.tray .action.cold small{color:#255767}
-.action.stop{color:#fff7e2;background:linear-gradient(#fb8652,#d84e2a);border-color:#762f21;box-shadow:inset 0 3px #ffb774,inset 0 -3px #b04318,0 4px #84351e,0 6px #4e291d}
-.tray .action.stop small{color:#ffe8b7}
 .action.disabled,.action:disabled{background:#dfd7c2;color:#8b816e;border-color:#b7aa8d;box-shadow:inset 0 2px #fff9,0 3px #bcb196}
 .secondary{color:var(--snow);background:linear-gradient(#365e71,#24475d);border-color:#142f43;box-shadow:inset 0 2px #85a9af64,0 3px #132d41}
 .ghost{color:var(--ink);border:1.5px solid #aeb8ac;background:#fffcf0;box-shadow:0 2px #a6a99a}
-.stepCost{position:absolute;top:45%;left:52%;display:inline-flex;align-items:center;gap:3px;transform:translateX(-50%);background:var(--ink);color:#ffebae;font-size:14px;font-weight:1000;white-space:nowrap;border-radius:17px;padding:4px 9px;pointer-events:none;animation:rise .75s ease-out}
 @keyframes rise{0%{translate:0 5px}60%{translate:0 -10px}100%{translate:0 -13px}}
-.tick{animation:bounce .32s ease-out}
-.status{position:absolute;left:50%;bottom:calc(100% - 4px);transform:translateX(-50%);max-width:95%;white-space:nowrap;
-  background:#18384eea;display:flex;align-items:center;gap:5px;color:var(--snow);font-size:clamp(12px,3.43cqw,15px);font-weight:900;padding:6px 12px;border-radius:21px;box-shadow:0 2px 0 #15304966}
-.status b{color:#ffdc80}
-.status.alert{background:#7d342bec}
 /* Листы полевого журнала и мастерской */
 #overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:6;background:#10293e91;padding:calc(var(--top) + 10px) 4% calc(var(--bottom) + 8px);touch-action:none}
 #overlay.sheet{align-items:flex-end;background:linear-gradient(180deg,transparent 0%,transparent 35%,#152e4275 88%);padding:0 2.8% calc(var(--bottom) + 4px)}
@@ -263,7 +243,11 @@ input[type=range]{width:49%;accent-color:#287c83;touch-action:pan-x}
 .pin.empty{background:#bbbda9;opacity:.75}
 .pin.marked:after{content:'';position:absolute;top:-2px;right:-3px;background:#d84823;box-shadow:0 1px 0 #76361d;height:7px;width:7px;border-radius:50%;border:1px solid #fff3d4}
 #mapCaption>.strip>span{display:flex;flex-direction:column}
-#mapCaption .action{width:34%;min-height:46px;flex-shrink:0}
+#mapCaption .action{width:auto;min-width:34%;min-height:46px;flex-shrink:0;gap:4px;padding-inline:12px;font-size:clamp(14px,4cqw,17px)}
+#mapCaption .action svg{height:21px;width:21px}
+.buildlist{display:flex;align-items:center;gap:4px;margin-top:12px;background:#f4e4b7;padding:7px 9px;border:1px solid #dfbf76;border-radius:15px;font-size:clamp(12.5px,3.55cqw,16px);font-weight:1000}
+.buildlist span{margin-right:auto}.buildlist svg:not(:first-child){margin-left:3px}
+@media(max-width:350px){.buildlist svg:first-child{display:none}}
 #mapCaption b{font-size:clamp(14px,4cqw,18px);font-weight:1000}
 #mapCaption small{display:block;color:var(--label);font-size:12px;line-height:1.22;margin-top:3px}
 @media(max-height:670px){.mapkit .part{min-height:40px;padding:2px}.mapkit .part>svg:first-child{width:21px;height:21px}.atlas .actions{padding:8px 10px 11px}#mapCaption .action{min-height:42px;padding:6px 12px}}
@@ -283,39 +267,26 @@ input[type=range]{width:49%;accent-color:#287c83;touch-action:pan-x}
   .row:has(button + button)>button{flex:auto}
 }
 
-/* Рукоятка остаётся в DOM под пальцем, даже когда часы и рюкзак обновились. */
-#frame{--stick:clamp(112px,min(32cqw,16dvh),148px)}
+/* Поле принимает касание по всей свободной площади. Джойстик рисуется
+   поверх него, поэтому палец может перейти на правую половину экрана. */
+#frame{--stick:clamp(104px,min(34cqw,17dvh),148px);--rest:calc(var(--bottom) + 4px + var(--stick)*.5);
+  --watch:clamp(54px,15cqw,65px);--quest:calc(var(--top) + var(--watch) + 12px)}
+#stick,#lesson,#mission,#pace{position:absolute;z-index:4;pointer-events:none}
 #stick{
-  position:absolute;z-index:5;bottom:var(--bottom);left:50%;translate:-50% 0;
-  width:var(--stick);height:var(--stick);border-radius:50%;touch-action:none;cursor:grab;
-  background:radial-gradient(circle,#0c2336 15%,#12293bd6 46%,#24495fee 48%,#25485eee 68%,#5b8393 69%);
-  box-shadow:inset 0 2px #90b3bd87,inset 0 -3px #142c40,0 0 0 2px #112c3b,0 4px 0 2px #112c3b,0 7px 14px #10283462;
+  z-index:5;left:23%;top:calc(100% - var(--rest));transform:translate(-50%,-50%);border-radius:50%;
+  width:var(--stick);height:var(--stick);border:2px solid #eefaffd6;
+  background:radial-gradient(circle,#1730486b 0 42%,#23476385 43% 67%,#9fb5c598 68%);
+  box-shadow:0 3px 8px #0f233441,inset 0 0 0 2px #34516ca3,inset 0 3px 16px #132f4852
 }
-#stick:active{cursor:grabbing}
-#stick::before{
-  content:"";position:absolute;inset:18%;border-radius:50%;border:1.5px solid #082235;
-  box-shadow:0 2px #ffffff38,inset 0 3px 4px #0e233b8c;pointer-events:none
-}
-#stick button{
-  position:absolute;display:grid;place-items:center;top:-3%;left:30%;width:40%;height:39%;
-  transform-origin:50% 136%;border-radius:50%;touch-action:none;cursor:inherit
-}
-#stick button::before{
-  content:"";width:34%;height:26%;margin-top:-10%;background:#c9e6ef;
-  clip-path:polygon(5% 80%,46% 5%,53% 5%,96% 80%,90% 94%,50% 75%,10% 94%)
-}
-#stick button[data-dir="1"]{rotate:90deg}
-#stick button[data-dir="2"]{rotate:180deg}
-#stick button[data-dir="3"]{rotate:270deg}
-#stick button.pressed::before,#stick button:hover::before,#stick.teach button[data-dir="0"]::before{background:#ffcf56}
-#stick button:active{transform:none}
+#stick:before{content:'';position:absolute;inset:10%;border-radius:50%;border:2px dashed #ffffff71}
+#stick.held{opacity:.83}
 #thumb{
-  position:absolute;inset:27.5%;display:grid;place-items:center;pointer-events:none;
+  position:absolute;inset:27.5%;display:grid;place-items:center;
   border-radius:50%;background:linear-gradient(155deg,#ffe980,#ffc247 55%,#ffa332);
-  border:2px solid #65381d;box-shadow:inset 0 3px #fff3a4,inset 0 -3px #f1922a,0 3px 0 #a14c20,0 5px 0 #442a1f,0 9px 13px #00162799;
-  transform:translate(var(--dx,0),var(--dy,0));transition:transform 100ms ease-out
+  border:2px solid #65381d;box-shadow:inset 0 3px #fff3a4,inset 0 -3px #f1922a,0 3px 0 #a14c20,0 5px 0 #442a1f,0 9px 13px #00162766;
+  transform:translate(var(--dx,0),var(--dy,0));transition:transform 85ms ease-out
 }
-#stick.held #thumb{transition-duration:33ms}
+#stick.held #thumb{transition:none}
 #thumb:before{
   content:"";position:absolute;inset:14%;border-radius:50%;border:1.5px solid #de8923bd;
   box-shadow:inset 0 2px #e9942433,0 2px #fff6a6a6;background:radial-gradient(circle,#d98427 0 7%,transparent 9%)
@@ -324,25 +295,71 @@ input[type=range]{width:49%;accent-color:#287c83;touch-action:pan-x}
   content:"";width:9%;height:9%;border-radius:100%;background:#d98125;
   box-shadow:0 1px #ffec92,0 -8px #d98125,0 -7px #ffec92,0 8px #d98125,0 9px #ffec92,-8px 0 #d98125,-8px 1px #ffec92,8px 0 #d98125,8px 1px #ffec92
 }
-#dock.manual .status{bottom:calc(var(--bottom) + var(--stick) + 10px)}
-#dock.manual .status.teach{font-size:clamp(13px,3.8cqw,16px);color:#fff7d9;background:#163345f5;gap:7px;padding:7px 15px}
-#dock.manual .status.teach::before{content:'';background:#ffce55;width:13px;height:17px;clip-path:polygon(0 42%,50% 0,100% 42%,67% 42%,67% 100%,33% 100%,33% 42%)}
-#dock.manual .status.teach::after{content:'';position:absolute;bottom:-6px;left:calc(50% - 7px);border-top:7px solid #163345f5;border-inline:7px solid transparent}
-#dock.manual .slot{align-self:end}
-#tools .tool-caption{max-width:29cqw;line-height:1.1}
-#tools .tool.quick{border-color:#88431f;background:linear-gradient(#ffdc7f,#ffb130);box-shadow:inset 0 2px #fff6bc,0 3px #783c20;color:#482914}
+#lesson,#pace{
+  display:flex;align-items:center;justify-content:center;gap:6px;color:#fff8de;background:#15354ced;
+  border-radius:20px;box-shadow:0 2px 0 #14334675;padding:7px 12px;font-size:clamp(13px,3.8cqw,16px);
+  font-weight:1000;white-space:nowrap;transform:translateX(-50%)
+}
+#lesson{left:23%;bottom:calc(var(--rest) + var(--stick)*.5 + 9px);animation:beck .87s ease-in-out infinite alternate}
+@keyframes beck{to{translate:0 -4px}}
+#lesson:before{content:'';background:#ffcf56;width:13px;height:17px;clip-path:polygon(0 42%,50% 0,100% 42%,67% 42%,67% 100%,33% 100%,33% 42%)}
+#lesson:after{content:'';position:absolute;bottom:-6px;left:calc(50% - 7px);border-top:7px solid #15354ced;border-inline:7px solid transparent}
+#mission{
+  top:var(--quest);left:3.2%;right:3.2%;display:flex;align-items:center;gap:2.5cqw;
+  min-height:clamp(50px,14.4cqw,65px);padding:6px 3.2cqw 6px 2.45cqw;
+  border:2px solid #583b29;border-radius:17px;color:#332c26;background:linear-gradient(#fff9e4,#ffeec1);
+  box-shadow:inset 0 2px #fffdf6,0 3px #64492f,0 5px 11px #1e3c5138
+}
+#mission>svg{width:9.2cqw;height:9.2cqw}
+#mission>span{display:flex;flex-direction:column;justify-content:center;line-height:1.15;gap:2px}
+#mission b{font-size:clamp(14px,4.27cqw,19px);font-weight:1000}
+#mission small{font-size:clamp(11.5px,3.24cqw,14px);color:#705845;font-weight:850}
+#mission .tally{
+  font:700 clamp(16px,4.8cqw,23px)/1.31 var(--display);white-space:nowrap;letter-spacing:.5px;
+  margin-left:auto;border-radius:10px;padding:2px 2.3cqw;background:#193549;color:#fcf8de
+}
+#mission .tally strong{color:#ffd051;font-weight:700}
+.unpin{margin-left:auto;background:#fffaec;width:36px;height:36px;flex-shrink:0;border:1px solid #d5bb86;border-radius:11px}
+.gauge b{font-size:clamp(10px,2.7cqw,12px);display:block;text-align:left;width:8.5cqw;line-height:1.2}
+.bar i{transition:width 80ms linear}
+#pace{
+  bottom:calc(var(--bottom) + max(var(--stick),137px) + 21px);left:50%;
+  font-size:clamp(12px,3.3cqw,14px);padding:6px 12px;background:#1a3b50de
+}
+#cue{top:auto;bottom:calc(var(--bottom) + max(var(--stick),137px) + 17px);width:max-content;max-width:94%;white-space:normal}
+#frame:has(#cue:not([hidden])) #pace{visibility:hidden}
+#frame:has(#cue:not([hidden])) #tools{bottom:calc(var(--bottom) + max(var(--stick),137px) + 81px)}
+#dock.manual{padding:10px 4.7% calc(var(--bottom) + 7px);display:flex;justify-content:flex-end}
+.hand{display:flex;flex-direction:column;width:43.5%;min-width:139px;gap:14px}
+.pockets{display:grid;grid-template-columns:repeat(2,1fr);gap:2.35cqw}
+.near .action{min-height:clamp(46px,13cqw,56px);font-size:clamp(13px,3.91cqw,17px);padding:6px;gap:1.52cqw}
+.near .action .ico{width:7.3cqw;height:7.3cqw}
+.near .cabin{background:linear-gradient(#fff5d5,#e4d7b4);border-color:#283644;color:#1f394b;box-shadow:inset 0 3px #fffce5,inset 0 -3px #c7b695,0 3px #514e46,0 5px #273342}
+#tools{bottom:calc(var(--bottom) + max(var(--stick),137px) + 64px);align-items:flex-end;left:auto;right:4.7%;gap:8px;flex-direction:column}
+#tools .tool-caption{max-width:31cqw;line-height:1.1}
 #tools .tool .ico{max-width:7cqw}
 #toast{bottom:calc(var(--bottom) + var(--stick) + 14px)}
-#frame:has(#overlay:not([hidden])) :is(#stick,#dock,#tools){visibility:hidden}
+#frame:has(#overlay:not([hidden])) :is(#stick,#lesson,#mission,#dock,#tools,#pace,#cue){visibility:hidden}
 #frame.reduce #thumb{transition:none}
+.reward{display:flex;align-items:center;gap:12px;background:#f4e4b7;padding:8px;border:1px solid #dfbf76;border-radius:15px}
+.reward span{display:grid;gap:4px}
+.reward b{font-weight:1000;font-size:clamp(16px,4.4cqw,20px)}
+.reward small{font-size:13px;line-height:1.25;color:#634d2d}
 @media (max-height:700px){
-  #frame{--stick:clamp(91px,16.3dvh,111px)}
-  #dock.manual .status{bottom:calc(var(--bottom) + var(--stick) + 7px)}
-  #dock.manual .status.teach{padding:5px 11px;font-size:13px}
+  #frame{--stick:clamp(93px,16.3dvh,111px);--quest:calc(var(--top) + var(--watch) + 10px)}
+  .near .action{min-height:42px}
+  .slot{height:56px}
+  .slot .ico{height:31px;width:31px}
+  .hand{gap:10px}
+  #lesson{padding:5px 11px;font-size:13px}
+  #pace{bottom:calc(var(--bottom) + 127px)}
+  #cue{bottom:calc(var(--bottom) + 128px);padding:5px 11px;font-size:14px}
+  #frame:has(#cue:not([hidden])) #tools{bottom:calc(var(--bottom) + 183px)}
+  #tools{bottom:calc(var(--bottom) + 165px)}
 }
 @media(max-height:500px){
-  #frame{--stick:72px}
-  #dock.manual .status{display:none}
+  #frame{--stick:82px}
+  #lesson,#pace,#mission small{display:none}
 }
 @media(prefers-reduced-motion:reduce){#thumb{transition:none}}
 
@@ -360,13 +377,10 @@ input[type=range]{width:49%;accent-color:#287c83;touch-action:pan-x}
   <div id="cue" role="status" hidden></div>
   <div id="tools"></div>
   <footer id="dock"></footer>
-  <div id="stick" role="group" aria-label="Ходьба. Тяни за рукоятку или нажимай стрелки" hidden>
-    <button data-dir="0" aria-label="Шаг на север"></button>
-    <button data-dir="1" aria-label="Шаг на восток"></button>
-    <button data-dir="2" aria-label="Шаг на юг"></button>
-    <button data-dir="3" aria-label="Шаг на запад"></button>
-    <i id="thumb" aria-hidden="true"></i>
-  </div>
+  <div id="stick" aria-hidden="true" hidden><i id="thumb"></i></div>
+  <div id="lesson" hidden>Тяни вверх</div>
+  <div id="mission" role="status" hidden></div>
+  <div id="pace" hidden></div>
   <div id="overlay" hidden><section id="card" role="dialog" aria-modal="true"></section></div>
   <div id="toast" role="status" hidden></div>
 </main>
@@ -80428,10 +80442,20 @@ const CFG = Object.freeze({
   coat: .62, hardy: .78,           // множитель потерь от парки и закалки
   guard: 2, coolOff: 3,            // радиус тревоги и выхода из неё
   morale: 3, hit: 24,              // смелость волка и потеря тепла за выпад
-  walkMS: 495, rideMS: 265,        // длительность анимации на целине и по дороге
-  cueMS: 2300, toastMS: 2400,      // длительность сигнала и подсказки
-  tapPX: 10, holdMS: 225,          // порог движения пальца и задержка удержания на снегу
-  turnMS: 125,                     // длительность разворота в начале шага
+  walkSpeed: 1.37, skiSpeed: 1.8,  // км за секунду при полном отклонении стика
+  motorSpeed: 2.45, loadedSpeed: .79,// скорость снегохода и множитель тяжёлого рюкзака
+  deadPX: 7, stickPX: 48,          // мёртвая зона и полное отклонение стика в CSS-пикселях
+  slice: .035, hz: 120,            // максимум км за проверку столкновения, частота физики
+  maxTicks: 45,                    // не догонять паузу вкладки долгим маршем
+  footbeat: [.346,.69,.79],        // км между звуками шагов, лыж и мотора
+  targetHelp: .62,                 // скорость рядом с целью, которую нужно осмотреть
+  rockRadius: .62,                 // радиус обхода камней
+  reach: .94, door: .84,           // подход к находке и ко входу в зимовье
+  depart: 1.26, pickRadius: .76,   // выход со двора, радиус сбора связки
+  printGap: .25, trailWidth: .42,  // расстояние между отпечатками и полуширина тропы
+  cueMS: 2300, toastMS: 2100,      // длительность сигнала и подсказки
+  turnMS: 69,                      // время отклика поворота героя
+  camera: 3.74, height: .555,      // полуширина обзора, высота проекции ботинок в кадре
   vw: 420, maxDPR: 2,              // ширина кадра в виртуальных единицах, лимит DPR
   fade: 2.1, tension: 2.6,         // переход музыки и выдержка после угрозы, секунды
   music: .62, fx: .78              // громкости при первом запуске
@@ -80447,7 +80471,7 @@ function mulberry32(seed) {
 }
 
 const ITEMS = {
-  wood:    {name:'Дрова',          kg:2, icon:'wood'},
+  wood:    {name:'Дерево',          kg:2, icon:'wood'},
   cloth:   {name:'Сукно',          kg:1, icon:'cloth'},
   parts:   {name:'Детали',         kg:1, icon:'parts'},
   ration:  {name:'Паёк',           kg:1, icon:'ration', use:'Поесть'},
@@ -80458,13 +80482,13 @@ const ITEMS = {
   wire:    {name:'Катушка',        kg:7, icon:'wire', special:true}
 };
 const GEAR = {
-  skis:  {name:'Лыжи', icon:'skis', cost:{wood:3,cloth:2}, desc:'По целине за 40 минут вместо часа.'},
+  skis:  {name:'Лыжи', icon:'skis', cost:{wood:3}, desc:'На 50% дальше по свежему снегу.'},
   sled:  {name:'Волокуши', icon:'sled', cost:{wood:3,parts:2}, desc:'Ещё 8 кг места. Сани берут 5 кг на себя.'},
   coat:  {name:'Пуховая парка', icon:'coat', cost:{cloth:3,parts:1}, desc:'На 38% медленнее мёрзнешь даже ночью.'},
   motor: {name:'Снегоход', icon:'motor', cost:{parts:5,wood:3}, need:'battery', desc:'25 минут по целине, 15 по дороге. Ещё 10 кг места.'}
 };
 const SKILLS = {
-  stride:  {name:'Широкий шаг',icon:'boot',desc:'Пешком и на лыжах каждый шаг на 5 минут быстрее.'},
+  stride:  {name:'Широкий шаг',icon:'boot',desc:'По пути пешком и на лыжах экономишь 5 минут на километре.'},
   packing: {name:'Укладка',icon:'bag',desc:'Ещё 3 кг в рюкзаке без потери скорости.'},
   hardy:   {name:'Закалка',icon:'fire',desc:'Теряешь на 22% меньше тепла.'},
   reserve: {name:'Выносливость',icon:'food',desc:'Завтрака хватает на 3 часа дольше.'}
@@ -80472,16 +80496,16 @@ const SKILLS = {
 const SITES = [
   // id, название, x и y крыльца, модель, конечный запас, короткая подпись
   ['home', 'Зимовье', 0,0,'home',{},'У печки можно обсушиться и смастерить снаряжение.'],
-  ['shed','Старый сарай', 0,-6,'shed',{wood:4},'Под навесом сложены сухие поленья.'],
+  ['shed','Старый сарай', 0,-6,'shed',{},'Связки дерева лежат на снегу по дороге к сараю.'],
   ['plane','Разбитый самолёт',0,-8,'plane',{battery:1,tea:1,flare:1},'В кабине уцелел аккумулятор для маяка.'],
-  ['tent','Красная палатка',3,-2,'tent',{cloth:3,ration:1},'Ткань палатки подойдёт для лыжных креплений.'],
-  ['truck','Грузовик',-4,-1,'truck',{parts:4,tea:1},'Под капотом ещё есть полезные детали.'],
+  ['tent','Красная палатка',3,-2,'tent',{cloth:3,ration:1},'Из плотной ткани получится тёплая парка.'],
+  ['truck','Грузовик',-4,-1,'truck',{parts:5,tea:1},'Под капотом ещё есть полезные детали.'],
   ['fish','Дом рыбака',-3,3,'hut',{ration:3,tea:2,cloth:1},'В ящике подо льдом сохранилась рыба.'],
   ['log','Поленница',3,2,'logs',{wood:3},'Настоящий запас сосновых дров.'],
   ['mill','Лесопилка',-5,-5,'mill',{wood:5,parts:3},'Доски и шестерёнки сохранились под крышей.'],
   ['station','Старая станция',5,-6,'hut',{cloth:3,tea:2,parts:2},'Станция полярников. На полке термосы с чаем.'],
-  ['light','Маяк у озера',-9,-2,'light',{lens:1,flare:2},'В фонаре стоит последняя целая линза.',true],
-  ['depot','Депо',8,-4,'depot',{wire:1,parts:3},'В шкафу диспетчера лежит катушка медного кабеля.',true],
+  ['light','Маяк у озера',-11,-3,'light',{lens:1,flare:2},'В фонаре стоит последняя целая линза.',true],
+  ['depot','Депо',11,-12,'depot',{wire:1,parts:3},'В шкафу диспетчера лежит катушка медного кабеля.',true],
   ['lodge','Приют в ущелье',0,-11,'lodge',{ration:2,tea:2,flare:1},'В печи ещё тепло. Здесь можно переночевать.'],
   ['radio','Метеостанция',-5,-13,'radio',{parts:5,cloth:2,flare:1},'Под снегом видна проводка старой антенны.',true],
   ['bridge','Переправа',5,-12,'truck',{wood:3,ration:2,tea:1},'Мост снесло, но лёд уже окреп.'],
@@ -80490,21 +80514,21 @@ const SITES = [
   ['store','Зимний склад',6,5,'shed',{parts:4,wood:5,ration:2},'Уцелел инструмент дорожной бригады.'],
   ['shore','Лодочная',-7,4,'tent',{cloth:4,wood:3,tea:2},'Старый парус и целая связка вёсел.'],
   ['village','Дальний посёлок',-10,-9,'village',{parts:4,cloth:3,ration:4},'Окна заколочены с прошлой зимы.'],
-  ['mine','Старая шахта',10,-11,'mine',{parts:6,flare:3,tea:2},'В штольне аварийный запас геологов.',true],
+  ['mine','Старая шахта',8,-4,'mine',{parts:6,flare:3,tea:2},'В штольне аварийный запас геологов.',true],
   ['coast','Южный кордон',0,8,'lodge',{wood:4,cloth:3,flare:2},'В сторожке есть печка и сухая постель.'],
   ['peak','Дом на скале',-6,-18,'hut',{tea:3,flare:1,ration:3},'Записка на двери «Увидишь свет, встречай самолёт».'],
   ['east','Восточный разъезд',8,-18,'depot',{parts:4,wood:2,ration:2},'У путей остался вагон с припасами.']
 ].map(([id,name,x,y,model,loot,note,wolf=false]) => ({id,name,x,y,model,loot,note,wolf}));
 const byId = Object.fromEntries(SITES.map(p=>[p.id,p]));
 const PARTS = {battery:'plane',lens:'light',wire:'depot'};
-const DIRS = [[0,-1],[1,0],[0,1],[-1,0]];
+// Точка подхода к объекту совпадает с отметкой на карте. Модели стоят
+// по бокам от неё. Координаты непрерывны, север направлен к -Y.
+const DIRS = [[0,-1],[1,0],[0,1],[-1,0],[1,-1],[1,1],[-1,1],[-1,-1]];
 const key = (x,y) => x + ',' + y;
 const siteIndex = Object.fromEntries(SITES.map(p=>[key(p.x,p.y),p]));
-const at = s => siteIndex[key(s.x,s.y)];
-const home = s => !s.x && !s.y;
-const camp = s => at(s)?.model === 'lodge';
-const dist = (a,b) => Math.abs(a.x-b.x) + Math.abs(a.y-b.y);
-const edge = (a,b) => [key(a.x,a.y),key(b.x,b.y)].sort().join('|');
+const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+const pos = p => ({x:p.x,y:p.y});
+const clone = s => JSON.parse(JSON.stringify(s));
 const volume = bag => Object.values(bag||{}).reduce((a,b)=>a+b,0);
 const weight = bag => Object.entries(bag||{}).reduce((a,[id,n])=>a+ITEMS[id].kg*n,0);
 const totalFood = s => CFG.food + (s.skills.reserve ? CFG.reserve : 0);
@@ -80517,76 +80541,151 @@ const wolfHere = (s,p) => p?.wolf && !s.cleared[p.id];
 const nearby = (s,rad=CFG.guard) => SITES.find(p=>wolfHere(s,p) && dist(s,p)<=rad);
 const isWin = s => s.won;
 const isLose = s => !!s.lost;
-const clockText = min => [Math.floor(min/60)%24,Math.floor(min%60)].map(n=>String(n).padStart(2,'0')).join(':');
-const pos = p => ({x:p.x,y:p.y});
-const clone = s => JSON.parse(JSON.stringify(s));
+const clockText = min => [Math.floor((min+1e-7)/60)%24,Math.floor(min+1e-7)%60].map(n=>String(n).padStart(2,'0')).join(':');
+const km = d => (Math.round(10*d)/10).toFixed(1).replace('.',',')+' км';
 function inside(p) {
   const [l,r,t,b] = CFG.bounds;
-  return Number.isInteger(p.x) && Number.isInteger(p.y) && p.x>=l && p.x<=r && p.y>=t && p.y<=b;
+  return Number.isFinite(p.x) && Number.isFinite(p.y) && p.x>=l && p.x<=r && p.y>=t && p.y<=b;
 }
-// Стоянки стоят сбоку от площадки. В скалы и срубы заходить нельзя.
 const ROCKS = [
   [-2,-3],[-3,-4],[2,-5],[2,-4],[-5,1],[-5,2],[5,0],[6,0],[-7,-6],[-8,-7],
   [3,-9],[4,-9],[5,-9],[-3,-10],[-3,-11],[-3,-12],[3,-14],[4,-14],
   [-2,-17],[-1,-17],[-3,-17],[3,-19],[4,-19],[-5,-20],[7,-2],[-1,5],[1,6],[-8,2]
 ];
-const blocked = new Set(ROCKS.map(v=>key(...v)));
+// Первая вылазка. Связки лежат на снегу по дороге к сараю.
+const BUNDLES = [
+  {x:.02,y:-1.84}, {x:-.39,y:-3.86}, {x:.17,y:-6.06}
+].map((p,id)=>({...p,bundle:id,model:'wood',name:'Древесина'}));
 const modelSide = p => ['plane','tent','truck','radio','beacon','depot'].includes(p.model)?1:-1;
-for(const p of SITES) blocked.add(key(p.x+modelSide(p),p.y));
-const passable = p => inside(p) && !blocked.has(key(p.x,p.y));
-function neighbors(p) {
-  return DIRS.map(([dx,dy])=>({x:p.x+dx,y:p.y+dy})).filter(passable);
+function siteCenter(p){
+  const k=p.model;
+  const offset={home:1.697,plane:1.61,lodge:1.52,shed:1.4,light:1.15}[k]||1.27;
+  const r={home:1.095,plane:.97,beacon:.52,radio:.51,light:.49,logs:.64,tent:.71}[k]||.826;
+  return {x:p.x+modelSide(p)*offset,y:p.y+(k==='home'?.142:0),r,id:p.id};
+}
+const BUILDINGS=SITES.map(siteCenter);
+const OBSTACLES=[...BUILDINGS,...ROCKS.map(([x,y])=>({x,y,r:CFG.rockRadius}))];
+const passable = p => inside(p) && !OBSTACLES.some(o=>(o.x-p.x)**2+(o.y-p.y)**2 < o.r*o.r-1e-8);
+function at(s){
+  if(!s)return;
+  if(s.fight)return byId[s.fight.site];
+  let nearest, range=Infinity;
+  for(let i=0;i<SITES.length;i++){
+    const p=SITES[i],m=BUILDINGS[i];
+    const d=Math.min(dist(s,p),dist(s,m)-m.r+.44);
+    if(d<(p.id==='home'?CFG.door:CFG.reach)&&d<range){range=d;nearest=p;}
+  }
+  return nearest;
+}
+const home = s => at(s)?.id==='home';
+const camp = s => at(s)?.model==='lodge';
+function cacheKey(s){
+  let k=null,best=CFG.reach;
+  for(const name of Object.keys(s.caches)){
+    const [x,y]=name.split(',').map(Number),d=Math.hypot(s.x-x,s.y-y);
+    if(d<best){best=d;k=name;}
+  }
+  return k;
 }
 function createState(){
   return {
     x:0,y:0,day:1,time:CFG.start,food:CFG.food,heat:CFG.heat,
     bag:{},stash:{},gear:{},skills:{},points:0,
     stock:Object.fromEntries(SITES.map(p=>[p.id,{...p.loot}])),
-    caches:{},tracks:{},visits:{},pending:{},cleared:{},
-    fight:null,lost:null,won:false,prev:null,restedAt:null,
+    caches:{},tracks:[],bundles:BUNDLES.map(()=>true),visits:{},pending:{},cleared:{},
+    fight:null,lost:null,won:false,prev:null,restedAt:null,away:false,
     steps:0,today:0,roads:0,losses:0,record:0,firstNoon:null,lastNoon:null,
-    log:[], delivered:{},lastStep:0
+    log:[], delivered:{},lastStep:0,lastFloor:0,nextPrint:CFG.printGap/2,trackRev:0
   };
 }
-function floorType(s,a,b) {
-  const path = s.tracks[edge(a,b)];
-  if (path?.n >= CFG.road) return 2;
-  return path?.day === s.day ? 1 : 0;
+// Одна запись на отпечаток. Поперечный допуск позволяет попасть на тропу
+// большим пальцем. Продолжение своего свежего шага не даёт скидки самому себе.
+function floorType(s,a,b){
+  const dx=b.x-a.x,dy=b.y-a.y, x=(b.x+a.x)*.5,y=(b.y+a.y)*.5;
+  let kind=0;
+  for(let i=s.tracks.length-1;i>=0;i--){
+    const t=s.tracks[i],u=x-t.x,v=y-t.y;
+    if(Math.abs(u)>.66||Math.abs(v)>.66)continue;
+    const along=Math.abs(u*t.dx+v*t.dy), across=Math.abs(u*t.dy-v*t.dx);
+    if(along>CFG.printGap*.69||across>CFG.trailWidth)continue;
+    if(t.n>=CFG.road)return 2;
+    if(t.day===s.day&&(s.steps-t.first>CFG.trailWidth+.04||dx*t.dx+dy*t.dy<0))kind=1;
+  }
+  return kind;
 }
-function stepMinutes(s,a,b) {
-  const surface = floorType(s,a,b);
-  const pace = s.gear.motor ? CFG.motor : s.gear.skis ? CFG.skis : CFG.foot;
-  return pace[surface===1 && heavy(s) ? 0 : surface] - (s.skills.stride && !s.gear.motor?CFG.stride:0);
+function pace(s,surface){
+  const speeds=s.gear.motor?CFG.motor:s.gear.skis?CFG.skis:CFG.foot;
+  return speeds[surface===1&&heavy(s)?0:surface]-(s.skills.stride&&!s.gear.motor?CFG.stride:0);
 }
-// A* прокладывает только выбранный путь. Цена возврата нигде не вычисляется.
-function route(s,to,{avoidWolves=true}={}) {
-  if (!to || !passable(to)) return [];
-  const goal = key(to.x,to.y), start = key(s.x,s.y);
-  if (start===goal) return [];
-  const cost = new Map([[start,0]]), prev = new Map(), open = [pos(s)];
-  const min = Math.min(...CFG.motor);
-  while (open.length) {
-    let i=0;
-    for(let n=1;n<open.length;n++) if(open[n].f<open[i].f) i=n;
-    const here=open.splice(i,1)[0], k=key(here.x,here.y);
-    if(k===goal) {
-      const out=[];
-      let cur=here;
-      while(cur) {
-        const ck=key(cur.x,cur.y);
-        if(ck===start) break;
-        out.push(pos(cur)); cur=prev.get(ck);
-      }
-      return out.reverse();
+const stepMinutes=(s,a,b)=>pace(s,floorType(s,a,b));
+function stamp(s,x,y,dx,dy,mileage){
+  let closest,score=Infinity;
+  for(const t of s.tracks){
+    const u=x-t.x,v=y-t.y;
+    if(Math.abs(u)>.64||Math.abs(v)>.64)continue;
+    const along=Math.abs(u*t.dx+v*t.dy),across=Math.abs(u*t.dy-v*t.dx);
+    if(along>CFG.printGap*.59||across>CFG.trailWidth||Math.abs(dx*t.dx+dy*t.dy)<.59)continue;
+    const rank=along+across*.32;
+    if(rank<score){score=rank;closest=t;}
+  }
+  if(!closest){
+    s.tracks.push({x,y,dx,dy,n:1,day:s.day,first:mileage,last:mileage,side:s.tracks.length%2?1:-1});
+    s.trackRev++;
+    return false;
+  }
+  if(closest.day===s.day&&mileage-closest.last<CFG.printGap*1.1)return false;
+  if(closest.day!==s.day) {
+    closest.day=s.day;closest.first=mileage;closest.dx=dx;closest.dy=dy;
+  }
+  closest.last=mileage;
+  if(closest.n>=CFG.road)return false;
+  closest.n++;s.trackRev++;
+  if(closest.n!==CFG.road)return false;
+  s.roads+=CFG.printGap;
+  return true;
+}
+// Дискретная сетка нужна только для отметок на бумажной карте и маршрутов
+// проверочного бота. Реальный герой движется непрерывно.
+function clearSegment(a,b){
+  const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;
+  if(!inside(b))return false;
+  return !OBSTACLES.some(o=>{
+    const f=len?Math.max(0,Math.min(1,((o.x-a.x)*dx+(o.y-a.y)*dy)/len)):0;
+    return (a.x+dx*f-o.x)**2+(a.y+dy*f-o.y)**2<o.r*o.r-1e-7;
+  });
+}
+function neighbors(p){
+  return DIRS.map(([dx,dy])=>({x:p.x+dx,y:p.y+dy})).filter(q=>clearSegment(p,q));
+}
+function route(s,to,{avoidWolves=true}={}){
+  if(!to||!passable(to)||dist(s,to)<1e-6)return [];
+  const start={x:Math.round(s.x),y:Math.round(s.y)},target={x:Math.round(to.x),y:Math.round(to.y)};
+  let open=[],cost=new Map();
+  const offer=(p,prev,d)=>{
+    const id=key(p.x,p.y);
+    if((cost.get(id)??Infinity)<=d+1e-7)return;
+    cost.set(id,d);open.push({...p,prev,d,f:d+dist(p,to)});
+  };
+  if(dist(s,to)<=1.45&&clearSegment(s,to))return [pos(to)];
+  for(const [x,y] of [[0,0],...DIRS]){
+    const p={x:start.x+x,y:start.y+y};
+    if(dist(s,p)>1.45||!clearSegment(s,p))continue;
+    if(avoidWolves&&nearby(s,1.3)===undefined&&SITES.some(o=>o.id!==to.id&&wolfHere(s,o)&&dist(o,p)<1.17))continue;
+    offer(p,null,dist(s,p));
+  }
+  while(open.length){
+    let best=0;
+    for(let i=1;i<open.length;i++) if(open[i].f<open[best].f)best=i;
+    const p=open.splice(best,1)[0];
+    if(p.d>cost.get(key(p.x,p.y)))continue;
+    if(dist(p,target)<=1.42&&dist(p,to)<=1.45&&clearSegment(p,to)){
+      const path=dist(p,to)>1e-7?[pos(to)]:[];
+      for(let node=p;node;node=node.prev)if(dist(node,s)>1e-7)path.unshift(pos(node));
+      return path;
     }
-    if(here.g>cost.get(k)) continue;
-    for(const n of neighbors(here)) {
-      const id=key(n.x,n.y);
-      if(avoidWolves && id!==goal && wolfHere(s,at(n))) continue;
-      const price=cost.get(k)+stepMinutes(s,here,n);
-      if((cost.get(id)??Infinity)<=price) continue;
-      n.g=price; n.f=price+min*dist(n,to);
-      cost.set(id,price); prev.set(id,here); open.push(n);
+    for(const n of neighbors(p)){
+      if(avoidWolves&&SITES.some(o=>o.id!==to.id&&wolfHere(s,o)&&dist(o,n)<1.17))continue;
+      offer(n,p,p.d+dist(p,n));
     }
   }
   return [];
@@ -80602,7 +80701,7 @@ function transfer(from,to,id,qty=1) {
 }
 function take(s,id,n=1,source='site') {
   if (s.fight || s.lost || !ITEMS[id]) return false;
-  const k=key(s.x,s.y), p=at(s);
+  const k=cacheKey(s), p=at(s);
   const from = source==='cache' ? s.caches[k] : source==='home' ? (home(s)?s.stash:null) : s.stock[p?.id];
   if(source==='home' && ITEMS[id].special) return false;
   if(weight(s.bag)+ITEMS[id].kg*n > capacity(s)) return false;
@@ -80612,7 +80711,7 @@ function take(s,id,n=1,source='site') {
 }
 function drop(s,id,n=1) {
   if(s.fight || s.lost || !s.bag[id]) return false;
-  const k=key(s.x,s.y);
+  const k=cacheKey(s)||key(+s.x.toFixed(3),+s.y.toFixed(3));
   const dest=home(s)?s.stash:(s.caches[k]||{});
   if(!transfer(s.bag,dest,id,n)) return false;
   if(!home(s)) s.caches[k]=dest;
@@ -80645,7 +80744,9 @@ function learn(s,id) {
 }
 function startDay(s) {
   s.day++; s.time=CFG.start; s.food=totalFood(s); s.heat=CFG.heat;
-  s.today=0; s.lastStep=0; s.prev=null; s.delivered={};
+  s.today=0;s.nextPrint=s.steps+CFG.printGap/2;s.trackRev++;
+  s.lastStep=0;s.lastFloor=0;s.prev=null;s.delivered={};
+  if(home(s)){s.x=s.y=0;s.away=false;}
 }
 function rest(s) {
   if(s.lost || s.fight || !s.today || !(home(s) || camp(s))) return false;
@@ -80654,7 +80755,7 @@ function rest(s) {
   return true;
 }
 function emptyOut(s){
-  const k=key(s.x,s.y);
+  const k=cacheKey(s)||key(+s.x.toFixed(3),+s.y.toFixed(3));
   if(volume(s.bag)) {
     const cache=s.caches[k]??={};
     for(const [id,n] of Object.entries(s.bag)) transfer(s.bag,cache,id,n);
@@ -80680,43 +80781,110 @@ function deposit(s) {
   s.pending={};
   return arrived;
 }
-function travel(s,to) {
-  if(!to || s.fight || s.lost || !passable(to) || dist(s,to)!==1) return null;
-  const surface=floorType(s,s,to), dt=stepMinutes(s,s,to), old=s.time;
-  const path=s.tracks[edge(s,to)]??={day:s.day,n:0};
-  const ev={from:pos(s),to:pos(to),dt,surface,road:false,noon:false,dusk:false,site:null};
-  path.day=s.day; path.n++;
-  if(path.n===CFG.road){ s.roads++; ev.road=true; }
-  s.prev=pos(s); s.x=to.x; s.y=to.y; s.time+=dt;
-  s.today++; s.steps++; s.lastStep=dt;
+// Скольжение вдоль валунов и стен. Напор на стену не расходует силы.
+function displace(s,dx,dy){
+  const [l,r,t,b]=CFG.bounds;
+  let x=Math.max(l,Math.min(r,s.x+dx)),y=Math.max(t,Math.min(b,s.y+dy));
+  for(let pass=0;pass<2;pass++){
+    let hit=false;
+    for(const o of OBSTACLES){
+      const vx=x-o.x,vy=y-o.y;
+      if(Math.abs(vx)>o.r||Math.abs(vy)>o.r)continue;
+      const d2=vx*vx+vy*vy;
+      if(d2>=o.r*o.r)continue;
+      if(d2<1e-10)return pos(s);
+      const k=o.r/Math.sqrt(d2);
+      x=o.x+vx*k;y=o.y+vy*k;hit=true;
+    }
+    if(!hit)break;
+  }
+  const q={x,y};
+  if(!passable(q)||dist(s,q)<1e-7)return pos(s);
+  return q;
+}
+function advanceMeters(s,to,ev){
+  const old=s.time,len=dist(s,to);
+  if(len<1e-8)return;
+  const dx=(to.x-s.x)/len,dy=(to.y-s.y)/len;
+  const surface=floorType(s,s,to), rate=pace(s,surface),dt=len*rate;
+  while(s.nextPrint<=s.steps+len+1e-8){
+    const along=s.nextPrint-s.steps;
+    if(stamp(s,s.x+dx*along,s.y+dy*along,dx,dy,s.nextPrint)) ev.road=true;
+    s.nextPrint+=CFG.printGap;
+  }
+  s.prev=pos(s);s.x=to.x;s.y=to.y;
+  s.steps+=len;s.today+=len;s.time+=dt;s.lastStep=rate;s.lastFloor=surface;
   s.record=Math.max(s.record,dist(s,byId.home));
-  const day=Math.max(0,Math.min(dt,CFG.dusk-old)), empty=Math.max(0,dt-s.food);
+  ev.surface=surface;ev.dt+=dt;ev.len+=len;ev.to=to;
+  const day=Math.max(0,Math.min(dt,CFG.dusk-old)),empty=Math.max(0,dt-s.food);
   const chill=(day*CFG.dayChill+(dt-day)*CFG.nightChill+empty*CFG.hungry)/60;
   s.heat=Math.max(0,s.heat-chill*(s.gear.coat?CFG.coat:1)*(s.skills.hardy?CFG.hardy:1));
   s.food=Math.max(0,s.food-dt);
-  ev.dusk=old<CFG.dusk && s.time>=CFG.dusk;
-  ev.hunger=s.food===0 && empty<dt;
-  ev.noon=old<CFG.noon && s.time>=CFG.noon;
-  if(ev.noon) {
+  if(old<CFG.dusk&&s.time>=CFG.dusk)ev.dusk=true;
+  if(!s.food&&empty<dt)ev.hunger=true;
+  if(old<CFG.noon&&s.time>=CFG.noon) {
+    ev.noon=true;
     const mark={...pos(s),day:s.day,steps:s.today};
-    s.firstNoon??=mark; s.lastNoon=mark;
-    s.log.push(mark); if(s.log.length>12) s.log.shift();
+    s.firstNoon??=mark;s.lastNoon=mark;
+    s.log.push(mark);if(s.log.length>12)s.log.shift();
   }
-  const p=at(s);
-  if(home(s)) {
-    ev.returned=deposit(s);
-    s.heat=Math.max(1,s.heat);
-  } else if(s.heat<=0) {
-    freeze(s); ev.lost=true;
-  } else if(p){
-    ev.site=p.id;
-    if(!s.visits[p.id]) s.pending[p.id]=true;
-    if(wolfHere(s,p)){
-      s.fight={site:p.id,nerve:CFG.morale,turn:0};
-      ev.wolf=true;
+}
+function collectTimber(s,ev){
+  for(const p of BUNDLES){
+    if(!s.bundles[p.bundle]||dist(s,p)>CFG.pickRadius)continue;
+    if(weight(s.bag)+ITEMS.wood.kg>capacity(s)){ev.full=true;continue;}
+    add(s.bag,'wood');s.bundles[p.bundle]=false;
+    ev.picked.push(p);
+    if(!s.bundles.some(Boolean)&&!s.visits.shed)s.pending.shed=true;
+  }
+}
+function move(s,dx,dy,retreat=false) {
+  const length=Math.hypot(dx,dy);
+  if(!Number.isFinite(length)||length<1e-8||length>2||s.fight||s.lost)return null;
+  const parts=Math.ceil(length/CFG.slice);
+  const ev={from:pos(s),to:pos(s),dt:0,len:0,surface:0,road:false,noon:false,dusk:false,site:null,picked:[]};
+  const start=at(s);
+  for(let i=0;i<parts;i++){
+    const to=displace(s,dx/parts,dy/parts);
+    if(dist(s,to)<1e-8)break;
+    advanceMeters(s,to,ev);
+    const p=at(s);
+    if(p?.id==='home'){
+      if(s.away){
+        s.away=false;ev.returned=deposit(s);
+        s.heat=Math.max(1,s.heat);
+        break;
+      }
+    }else{
+      if(s.heat<=0) {freeze(s);ev.lost=true;break;}
+      if(dist(s,byId.home)>CFG.depart||p&&p.id!=='home')s.away=true;
+      collectTimber(s,ev);
+      if(ev.picked.length)s.away=true;
+      if(p){
+        if(p!==start)ev.site=p.id;
+        if(!s.visits[p.id])s.pending[p.id]=true;
+        if(!retreat&&wolfHere(s,p)){
+          s.fight={site:p.id,nerve:CFG.morale,turn:0,dx:dx/length,dy:dy/length};
+          ev.wolf=true;break;
+        }
+      }
     }
   }
-  return ev;
+  return ev.len>0?ev:null;
+}
+// Ввод — вектор отклонения стика в единичном круге. Физика разбита на
+// маленькие шаги, а расход определяется только фактической длиной пути.
+function stride(s,x,y,seconds){
+  const mag=Math.hypot(x,y);
+  if(!Number.isFinite(mag)||mag<1e-7||!Number.isFinite(seconds)||seconds<=0)return null;
+  const top=s.gear.motor?CFG.motorSpeed:s.gear.skis?CFG.skiSpeed:CFG.walkSpeed;
+  const speed=top*(heavy(s)?CFG.loadedSpeed:1)*Math.min(1,mag);
+  const d=speed*seconds/mag;
+  return move(s,x*d,y*d);
+}
+function travel(s,to){
+  if(!to||!passable(to)||dist(s,to)>1.45||!clearSegment(s,to))return null;
+  return move(s,to.x-s.x,to.y-s.y);
 }
 function clearWolf(s) {
   s.cleared[s.fight.site]=true;
@@ -80726,9 +80894,11 @@ const lunging = s => !!(s.fight && s.fight.turn%2===1);
 function confront(s,act) {
   if(!s.fight || s.lost) return false;
   if(act==='retreat') {
-    delete s.pending[s.fight.site];
-    s.fight=null;
-    return travel(s,s.prev);
+    const {site,dx,dy}=s.fight;
+    delete s.pending[site];s.fight=null;
+    const ev=move(s,-dx,-dy,true);
+    delete s.pending[site];
+    return ev;
   }
   if(act==='flare') return useItem(s,act);
   if(act!=='scare' && act!=='guard') return false;
@@ -80759,14 +80929,87 @@ function partLocation(s,id) {
   }
   return byId[PARTS[id]];
 }
+// Предлагаем починить снегоход после первого аккумулятора. Все места
+// по-прежнему открыты. В зачёт идут склад, рюкзак и доступные тайники.
+function workshopGoal(s){
+  if(!s.stash.battery||s.gear.motor||s.stash.wire)return null;
+  const g=GEAR.motor;
+  if(canCraft(s,'motor')&&home(s)){
+    return {kind:'craft',item:'motor',point:byId.home,icon:'motor',title:'Почини снегоход',detail:'Всё готово для ремонта'};
+  }
+  const back=detail=>({kind:'back',point:byId.home,icon:'home',title:'Вернись домой',detail});
+  const options=[];
+  for(const [item,need] of Object.entries(g.cost)){
+    const have=(s.stash[item]||0)+(s.bag[item]||0);
+    if(have>=need)continue;
+    const add=(point,stock)=>{
+      const qty=Math.min(stock?.[item]||0,need-have);
+      if(!qty)return;
+      const title=item==='wood'?'Найди дерево':'Собери детали';
+      options.push({kind:'supply',item,point,qty,icon:item,title,detail:point.name+' · для снегохода',have,need});
+    };
+    for(const p of SITES)add(p,s.stock[p.id]);
+    for(const [k,stock] of Object.entries(s.caches)){
+      const [x,y]=k.split(',').map(Number);
+      add({x,y,cache:true,name:'Тайник',model:'cache'},stock);
+    }
+  }
+  if(!options.length)return back('Пора чинить снегоход');
+  // Сначала места, где хватит запаса на весь недостающий материал.
+  // Игрок не потратит день на путь к складу с четырьмя деталями из пяти.
+  const short=o=>Number(o.have+o.qty<o.need);
+  const origin=home(s)?byId.home:s;
+  const job=options.sort((a,b)=>short(a)-short(b)||dist(a.point,origin)-dist(b.point,origin))[0];
+  const free=capacity(s)-weight(s.bag);
+  if(s.away&&weight(s.bag)>0&&(free<job.qty*ITEMS[job.item].kg||night(s)||s.food<120))return back('Сдай материалы для снегохода');
+  return job;
+}
+// Следующее действие игрока. Цель остаётся видимой в движении, в том числе
+// если она за границей экрана. Здесь нет счётчика обратного пути.
+function goal(s){
+  const base=byId.home,here=at(s),wood=(s.bag.wood||0)+(s.stash.wood||0);
+  const back=(detail,icon='home')=>({kind:'back',point:base,icon,title:'Вернись домой',detail});
+  if(s.won)return {kind:'free',icon:'beacon',title:'Маяк работает',detail:'Исследуй долину',point:null};
+  if(!s.gear.skis&&!s.gear.motor){
+    if(wood>=GEAR.skis.cost.wood){
+      if(home(s))return {kind:'craft',item:'skis',icon:'skis',title:'Сделай лыжи дома',detail:'Дерево собрано',point:base};
+      return back('В мастерской сделаешь лыжи','skis');
+    }
+    const choices=BUNDLES.filter(p=>s.bundles[p.bundle]);
+    for(const [where,bag] of Object.entries(s.caches))if(bag.wood){
+      const [x,y]=where.split(',').map(Number);choices.push({x,y,cache:true,model:'cache',name:'Тайник'});
+    }
+    if(!choices.length)for(const p of SITES)if(s.stock[p.id].wood)choices.push(p);
+    const point=choices.sort((a,b)=>dist(a,s)-dist(b,s))[0];
+    if(point&&weight(s.bag)+ITEMS.wood.kg>capacity(s))return back('Освободи рюкзак');
+    if(point)return {kind:'wood',point,icon:'wood',title:'Собери дерево для лыж',detail:point.bundle!=null?'Подойди к связкам на снегу':point.name,have:wood,need:GEAR.skis.cost.wood};
+  }
+  const carried=Object.keys(PARTS).find(id=>s.bag[id]);
+  if(carried)return back(ITEMS[carried].name+' для маяка',carried);
+  const project=workshopGoal(s);
+  if(project)return project;
+  if(s.away&&!signalReady(s)&&weight(s.bag)>0&&(night(s)||s.food<120||heavy(s)))return back('Сдай находки на склад');
+  const have=Object.keys(PARTS).filter(id=>s.stash[id]).length;
+  for(const k of Object.keys(PARTS)){
+    if(s.stash[k])continue;
+    const dest=partLocation(s,k);
+    if(s.away&&weight(s.bag)>0&&weight(s.bag)+ITEMS[k].kg>capacity(s))return back('Освободи место в рюкзаке');
+    const words={battery:'Найди аккумулятор',lens:'Забери линзу',wire:'Забери катушку'};
+    return {kind:'part',item:k,point:dest,icon:k,title:words[k],detail:dest.cache?'Деталь маяка в тайнике':k==='battery'?'Самолёт · деталь маяка':dest.name+' · деталь маяка',have,need:3};
+  }
+  if(s.restedAt!=='lodge'){
+    if(here?.id==='lodge')return {kind:'rest',icon:'bed',point:byId.lodge,title:'Переночуй в приюте',detail:'Завтра на перевал'};
+    if(s.y>byId.lodge.y)return {kind:'camp',icon:'bed',point:byId.lodge,title:'Дойди до приюта',detail:'Перевал за ущельем'};
+  }
+  return {kind:'end',icon:'beacon',point:byId.beacon,title:'Зажги маяк',detail:'Северный перевал'};
+}
 const Core = {
-  CFG, mulberry32, ITEMS, GEAR, SKILLS, SITES, byId, PARTS, DIRS, key, siteIndex, at, home, camp, dist,
-  edge, volume, weight, totalFood, capacity, heavyLimit, heavy, signalReady, night, wolfHere, nearby,
-  isWin, isLose, clockText, pos, clone, inside, ROCKS, blocked, modelSide, passable, neighbors,
-  createState, floorType, stepMinutes, route, add, transfer, take, drop, useItem, canCraft, craft,
+  CFG, mulberry32, ITEMS, GEAR, SKILLS, SITES, byId, PARTS, DIRS, key, siteIndex, at, home, camp, dist, km,
+  volume, weight, totalFood, capacity, heavyLimit, heavy, signalReady, night, wolfHere, nearby,
+  isWin, isLose, clockText, pos, clone, inside, ROCKS, BUNDLES, OBSTACLES, siteCenter, modelSide, passable, neighbors,
+  createState, floorType, pace, stepMinutes, route, add, transfer, take, drop, useItem, canCraft, craft,
   learn, startDay, rest, emptyOut, freeze, rescue, deposit, travel, clearWolf, lunging, confront,
-  signal, musicState,
-  partLocation
+  signal, musicState, cacheKey, partLocation, goal, stride, move, clearSegment
 };
 /* КОНЕЦ ЯДРА */
 
@@ -81458,7 +81701,9 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     if(kind==='truck') root.rotation.y=-.63;
     if(kind==='tent') root.rotation.y=-.423;
     root.scale.setScalar(kind==='home'?1.034:kind==='plane'?.94:kind==='lodge'?.78:kind==='beacon'?1.16:.91);
-    root.position.set(p.x+N.modelSide(p)*(kind==='home'?1.697:kind==='plane'?1.61:kind==='lodge'?1.52:kind==='shed'?1.4:kind==='light'?1.15:1.27),0,p.y+(kind==='home'?.142:0));
+    const {x,y,r}=N.siteCenter(p);
+    root.userData.radius=r;root.userData.fullScale=root.scale.x;
+    root.position.set(x,0,y);
     return root;
   }
   // Гудок на столбе у крыльца. Рупор смотрит вдоль долины.
@@ -81475,6 +81720,25 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     }
     b.cube(C.iron,0,.982,0,.254,.303,.26);
     b.cube(C.gold,0,.985,.138,.161,.114,.032);
+  }
+  // Три полена со светлыми торцами, стянутые двумя яркими ремнями.
+  function timber(){
+    const b=new Batch();
+    for(const [z,y,len] of [[-.12,.133,.91],[.12,.133,.86],[0,.331,.945]]){
+      const cyl=(shade,x,r,w)=>b.cyl(shade,x,y,z,r,r,w,9,0,0,PI/2);
+      cyl(y>.3?0xa64c20:0x7d361c,0,.127,len);
+      for(const d of [-1,1]){
+        cyl(0xffc267,d*len*.5,.105,.012);
+        cyl(0xd77b2f,d*(len*.5+.009),.048,.01);
+        cyl(0x632820,d*.222,.142,.094);
+        cyl(0xf54e20,d*.222,.146,.069);
+      }
+    }
+    for(const d of [-1,1]) {
+      b.cube(0xf54e20,d*.222,.19,0,.069,.17,.495);
+      b.cube(0xffbb39,d*.222,.477,0,.109,.029,.098);
+    }
+    return b.mesh();
   }
   function basket(b,h=0) {
     b.cube(0xbd4225,0,.207+h,0,.548,.336,.401);
@@ -81630,7 +81894,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     }
     return b.mesh();
   }
-  N.Art={C,Batch,rescuePlane,materials,color,pine,crag,birch,buildSite,whistle,basket,character,wolf,ride};
+  N.Art={C,Batch,rescuePlane,materials,color,pine,crag,birch,buildSite,whistle,basket,timber,character,wolf,ride};
 })(window.NS,window.THREE);
 
 </script>
@@ -81670,15 +81934,27 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     }
     setPixelRatio(d){this.dpr=d;}
     setSize(w,h){
-      const k=min(this.dpr,612/w,1390/h);
-      this.w=this.canvas.width=Math.round(k*w);
-      this.h=this.canvas.height=Math.round(k*h);
-      this.img=this.ctx.createImageData(this.w,this.h);
-      this.rgb=new Uint32Array(this.img.data.buffer);
-      this.z=new Float32Array(this.w*this.h);
+      const full=min(this.dpr,612/w,1390/h);
+      // Без GPU на ходу обновляем меньше пикселей. Интерфейс и снег
+      // сохраняют исходное разрешение. Оба буфера живут до ресайза.
+      const moving=min(full,1.16,482/w,1040/h);
+      const frame=k=>{
+        const img=this.ctx.createImageData(Math.round(k*w),Math.round(k*h));
+        const rgb=new Uint32Array(img.data.buffer);
+        return {img,rgb,z:new Float32Array(rgb.length)};
+      };
+      this.restFrame=frame(full);
+      this.walkFrame=moving<full?frame(moving):this.restFrame;
+      this.terrainZ=new Float32Array(this.restFrame.rgb.length);
+      this.terrainRGB=new Uint32Array(this.restFrame.rgb.length);
+      this.switchFrame(this.restFrame);
+    }
+    switchFrame(frame){
+      if(this.img===frame.img)return;
+      this.img=frame.img;this.rgb=frame.rgb;this.z=frame.z;
+      this.w=this.canvas.width=this.img.width;
+      this.h=this.canvas.height=this.img.height;
       this.cacheKey=null;
-      this.terrainRGB=new Uint32Array(this.rgb.length);
-      this.terrainZ=new Float32Array(this.z.length);
     }
     setClearColor(c){
       this.sky={r:gamma(c.r),g:gamma(c.g),b:gamma(c.b)};
@@ -81885,6 +82161,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       }
     }
     render(scene,cam) {
+      this.switchFrame(this.view.store.move?this.walkFrame:this.restFrame);
       this.cam=cam;
       scene.updateMatrixWorld(true);
       this.frustum.setFromProjectionMatrix(this.tr.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
@@ -82103,7 +82380,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       }
       c.restore();
     }
-    ice(-7.71,-.438,2.601,1.69,-.23); ice(-8.98,1.49,1.53,2.42,.84);
+    ice(-9.02,-1.11,3.376,1.89,-.42); ice(-8.98,1.49,1.53,2.42,.84);
     ice(6.926,-10.511,1.057,4.432,.966); ice(2.875,-3.596,1.43,.492,-.36);
     function ao(x,y,w,h,strength) {
       c.save(); c.translate(x,y); c.scale(w,h);
@@ -82212,34 +82489,24 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     }
     view.scene.add(more.mesh());
   }
-  // Два отпечатка на шаг и полозья на дороге. Затоптанные сегменты остаются навсегда.
-  function prints(s,layer,move) {
-    const b=new N.Art.Batch(),tracks=Object.entries(s.tracks);
-    const fresh=move&&move.surface===0&&!move.road?N.edge(move.from,move.to):null;
-    layer.userData.footfalls=null;
-    // Новая пара следов появляется под ботинками в момент касания снега.
-    if(fresh)tracks.push(...tracks.splice(tracks.findIndex(([k])=>k===fresh),1));
-    for(const [pair,o] of tracks){
-      if(o.day!==s.day && o.n<CFG.road) continue;
-      const latest=pair===fresh;
-      const [[x,y],[u,v]]=latest?[[move.from.x,move.from.y],[move.to.x,move.to.y]]:pair.split('|').map(k=>k.split(',').map(Number));
-      const a=Math.atan2(u-x,v-y), dx=cos(a),dy=-sin(a);
-      if(o.n>=CFG.road){
-        b.cube(0xbed0db,(x+u)/2,.004,(y+v)/2,.484,.007,1.017,0,a);
+  // Короткие, различимые следы. Дороги сохраняются после снегопада.
+  function prints(s,layer) {
+    const b=new N.Art.Batch();
+    for(const t of s.tracks) {
+      if(t.day!==s.day && t.n<CFG.road)continue;
+      const {x,y,dx,dy,side}=t,a=Math.atan2(dx,dy);
+      if(t.n>=CFG.road){
+        const len=CFG.printGap*1.17;
+        b.cube(0xb5c9d6,x,.004,y,.641,.007,len,0,a);
         for(const d of [-1,1]){
-          b.cube(0x95acbb,(x+u)/2+dx*.132*d,.012,(y+v)/2+dy*.132*d,.038,.007,1.013,0,a);
-          b.cube(0xe4f0f9,(x+u)/2+dx*.274*d,.019,(y+v)/2+dy*.274*d,.075,.028,.96,0,a);
+          b.cube(0x89a6b8,x+dy*.148*d,.011,y-dx*.148*d,.055,.007,len,0,a);
+          b.cube(0xe4f0f9,x+dy*.304*d,.017,y-dx*.304*d,.073,.026,len,0,a);
         }
       } else {
-        if(latest)layer.userData.footfalls=[b.p.length/3];
-        for(let i=0;i<4;i++){
-          const f=(i+.5)/4, side=(i%2?-1:1);
-          const cx=mix(x,u,f)+dx*.059*side,cy=mix(y,v,f)+dy*.059*side;
-          b.rock(0x88a6bf,cx,.007,cy,.052,.008,.102,0,a-side*.129);
-          b.rock(0xd0e1e9,cx+.008,.014,cy+.021,.041,.007,.072,0,a-side*.129);
-          if(o.n%2===0) b.rock(0xa6bfda,cx-.147*dx,.012,cy-.147*dy,.047,.005,.087,0,a+.13*side);
-          if(latest)layer.userData.footfalls.push(b.p.length/3);
-        }
+        const cx=x+dy*.087*side,cy=y-dx*.087*side;
+        b.rock(0x7599b3,cx,.009,cy,.076,.01,.111,0,a-side*.129);
+        b.rock(0xb9d4e5,cx+.008,.016,cy+.027,.053,.008,.072,0,a-side*.129);
+        if(t.n>1)b.rock(0x94b6ce,cx-dy*.167*side,.011,cy+dx*.167*side,.06,.008,.092,0,a+.13*side);
       }
     }
     layer.geometry.dispose(); layer.geometry=b.bake();
@@ -82298,6 +82565,12 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       const far=new T.Mesh(new T.PlaneGeometry(184,184),new T.MeshLambertMaterial({color:0xf9faff}));
       far.rotation.x=-PI/2; far.position.y=-.062; far.receiveShadow=true;this.scene.add(far);
       populate(this,plan);
+      this.timber=N.BUNDLES.map((p,i)=>{
+        const logs=N.Art.timber();
+        logs.position.set(p.x,.012,p.y);
+        logs.rotation.y=i%2?-.492:.386;
+        this.scene.add(logs);return logs;
+      });
       this.hero=N.Art.character();
       this.shadow=standingShadow(); this.sled=N.Art.ride(false); this.motor=N.Art.ride(true);
       this.scene.add(this.hero.root,this.shadow,this.sled,this.motor);
@@ -82323,9 +82596,8 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       });
       const rnd=N.mulberry32(CFG.seed+10);
       this.flakes=Array.from({length:124},()=>[rnd(),rnd(),rnd()*.91+.23,rnd()*6.28]);
-      this.heading=-.44; this.zoom=1.054; this.pan={x:0,y:0};
-      this.aim={x:0,y:0}; this.viewPoint={x:0,y:0};
-      this.lastShape=''; this.shadowKey=''; this.frame=0; this.hitList=[];
+      this.zoom=1;
+      this.lastShape=''; this.shadowKey=''; this.frame=0;
       this.skyHash=''; this.drawKey=''; this.culled='';
       if(!r.cpu) cv.addEventListener('webglcontextlost',event=>{
         event.preventDefault();
@@ -82359,42 +82631,25 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       const v=new T.Vector3(x,h,y).project(this.cam);
       return {x:(1+v.x)*this.W*.5,y:(1-v.y)*this.H*.5,vis:v.z<1&&v.z>0};
     }
-    unproject(x,y){
-      const v=new T.Vector3(x/this.W*2-1,1-y/this.H*2,.5).unproject(this.cam);
-      v.sub(this.cam.position).normalize();
-      if(v.y>-.09) return null;
-      const p=v.multiplyScalar(-this.cam.position.y/v.y).add(this.cam.position);
-      return {x:p.x,y:p.z};
-    }
-    pick(x,y){
-      if(y<this.horizon*.8) return null;
-      for(const p of this.hitList){
-        if(((p.x-x)/p.w)**2+((p.y-y)/p.h)**2<1) return p.target;
-      }
-      const foot=this.unproject(x,y);
-      if(!foot) return null;
-      const tile={x:Math.round(foot.x),y:Math.round(foot.y)};
-      return N.inside(tile)?tile:null;
-    }
     camera(point,zoom,duel) {
-      const w=this.W,h=this.H;
-      const ratio=h/w, height=clamp(.667,ratio/2,1.38);
-      this.focus={x:point.x+this.pan.x+(duel?.52:0),y:point.y+this.pan.y-(duel?.32:0)};
-      const d=8.54*zoom, half=2.85*zoom/max(.82,min(1,height+.06));
-      const anchor=duel?.62:(this.anchor??.662);
-      const pitch=duel?.49:clamp(.646,Math.atan(((anchor-.026)*2*half*ratio)/d),.827);
-      const yaw=duel?.44:.13, cp=cos(pitch),sp=sin(pitch);
+      // Север точно наверху. Уход под произвольным углом и разворот
+      // меняют позу героя, не поворачивают камеру и не сдвигают её центр.
+      const ratio=this.H/this.W;
+      this.focus={x:point.x+(duel?.44:0),y:point.y-(duel?.27:0)};
+      const d=(duel?9:19.2)*zoom;
+      const half=(duel?3.15:CFG.camera)*zoom*max(1,1.81/ratio);
+      const anchor=duel?.536:(this.anchor??CFG.height);
+      const pitch=duel?.57:.983, yaw=duel?.31:0, cp=cos(pitch),sp=sin(pitch);
       this.cam.position.set(this.focus.x+sin(yaw)*cp*d,d*sp,this.focus.y+cos(yaw)*cp*d);
       this.cam.lookAt(this.focus.x,0,this.focus.y);
-      this.cam.aspect=w/h;
+      this.cam.aspect=1/ratio;
       this.cam.fov=Math.atan(half*ratio/d)*360/PI;
       this.cam.updateProjectionMatrix();
       this.cam.projectionMatrix.elements[9]=anchor*2-1;
-      this.cam.projectionMatrix.elements[8]=duel?.05:-.064;
       this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert();
       this.cam.updateMatrixWorld(true);
-      this.horizon=h*(duel?.185:.191);
-      this.scene.fog.near=d+2.35*zoom; this.scene.fog.far=d+12.6*zoom;
+      this.horizon=this.H*(duel?.149:.097);
+      this.scene.fog.near=d+2.42*zoom; this.scene.fog.far=d+(duel?11.2:7.85)*zoom;
     }
     setTime(t,x,y,zoom) {
       const L=lighting(t), night=clamp(0,(t-970)/157,1);
@@ -82410,17 +82665,17 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       this.candle.intensity=2.72+night*4.32;
       this.lamp.position.set(x+.42,1.018,y+.15);
       this.lamp.intensity=.151+night*3.114;
-      const skyHash=[Math.round(t),Math.round(this.focus.x*8),this.horizon].join();
+      const skyHash=[Math.round(t/3),Math.round(this.focus.x*2),this.horizon].join();
       if(skyHash!==this.skyHash) {
         panorama(this.sky,this.W,this.H,t,L,this.focus.x,this.horizon,this.flakes);
         this.skyHash=skyHash;
       }
     }
     scenery(s,point) {
-      const tag=s.steps+' '+s.day+' '+Object.keys(s.caches).join('/')+' '+s.roads;
+      const tag=s.trackRev+' '+s.day+' '+Object.keys(s.caches).join('/')+' '+s.roads;
       if(tag!==this.lastShape){
         this.lastShape=tag;
-        prints(s,this.trails,this.store.move);
+        prints(s,this.trails);
         for(const [k,obj] of this.cacheModels) if(!s.caches[k]) {
           this.scene.remove(obj); this.cacheModels.delete(k);
         }
@@ -82430,6 +82685,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
           this.cacheModels.set(k,obj); this.scene.add(obj);
         }
       }
+      this.timber.forEach((v,i)=>v.visible=s.bundles[i]);
       const dx=this.focus.x,dy=this.focus.y,z=this.zoom;
       const duel=!!s.fight&&!this.store.move;
       const slope=clamp(-.55,(this.cam.position.x-point.x)/max(.2,this.cam.position.z-point.y),.55);
@@ -82440,7 +82696,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
           let count=0;
           for(const v of rows) {
             const x=v.x-dx,y=v.y-dy;
-            if(y>6*z || y< -18*z || abs(x-.13*y)>(5.7*z+max(0,-y*.32))) continue;
+            if(y>10*z || y< -19*z || abs(x)>(6.12*z+max(0,-y*.24))) continue;
             const vx=v.x-point.x,vy=v.y-point.y;
             if(duel && abs(vx-.55)<1.55 && abs(vy+.16)<1.39) continue;
             // Держим коридор от камеры до плеч героя свободным. Ширина скал
@@ -82448,7 +82704,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
             const gap=abs(vx-slope*vy),w=.405+v.h*(tree?.238:.586);
             const cover=clamp(0,(w-gap)/.314,1)*clamp(0,(vy+.58)/.49,1)*clamp(0,(1.33*v.h-vy)/.58,1);
             let scale=1-ease(cover)*(tree?.76:.6);
-            if(!tree && vy>-.59)scale=min(scale,clamp(.4,(Math.hypot(vx,vy)-.355)/(.69*v.h),1));
+            if(!tree)scale=min(scale,clamp(.365,(Math.hypot(vx,vy)-.241)/(.68*v.h),1));
             const mat=scale<1?v.mat.clone().scale(new T.Vector3(scale,scale,scale)):v.mat;
             obj.setMatrixAt(count++,mat);
           }
@@ -82461,21 +82717,21 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       this.sites.forEach((o,i)=>{
         const stock=o.userData.stock;
         const vx=o.position.x-point.x,vy=o.position.z-point.y;
-        // Кромка навеса дома выше фигурки. Уменьшаем этот навес у самого
-        // крыльца, а на перевале открываем обзор на тропу за мачтой.
-        if(SITES[i].id==='home'){
-          const near=clamp(0,(1.4-Math.hypot(vx,vy))/.55,1);
-          o.scale.setScalar(1.034*(1-.381*ease(near)));
-        }
+        // Непрерывный обход стен. На узком подходе отодвигаем кромку
+        // постройки от силуэта, сохраняя основание на поверхности снега.
+        const {radius,fullScale}=o.userData;
+        const distance=Math.hypot(vx,vy);
+        const near=ease(clamp(0,1-(distance-radius)/.78,1));
+        const post=['beacon','light','radio'].includes(SITES[i].model);
+        const narrow=SITES[i].model==='home'?.313:o===this.tower?.67:post?.56:.345;
+        const line=abs(vx-slope*vy);
+        const height=post?3.11:1.55;
+        const across=ease(clamp(0,(1.27-line)/.85,1));
+        const behind=ease(clamp(0,(vy+.17)/.84,1))*ease(clamp(0,(height+.57-vy)/.83,1));
+        const ratio=1-max(narrow*near,across*behind*(post?.79:.61));
         o.visible=!(duel && vx>-.9 && vx<2.8 && vy> -1.6 && vy<2.3);
-        if(!duel && abs(vx-slope*vy)<1.17 && vy>-.86 && vy<2.39 && N.dist(point,SITES[i])>.5) {
-          o.position.y=-min(1.81,max(0,1.23-abs(vx-slope*vy))*2.04)*min(1,(2.39-vy)*1.32,(vy+.86)*1.73);
-        } else o.position.y=0;
+        o.scale.setScalar(fullScale*ratio);
         if(o===this.tower){
-          const line=abs(vx-slope*vy);
-          const cut=clamp(0,(1.21-line)/.47,1)*clamp(0,vy/.73,1)*clamp(0,(5.5-vy)/1.73,1);
-          o.scale.setScalar(1.16*(1-.831*ease(cut)));
-          if(cut>.15)o.position.y=0;
           this.beaconTop.set(0,2.82*1.21+.37,0);
           o.localToWorld(this.beaconTop);
           this.beaconLamp.position.copy(this.beaconTop);
@@ -82488,7 +82744,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       const previous=s.log.findLast(v=>v.day<s.day);
       this.marker.visible=!!(previous && !N.home(previous)&&!duel);
       if(this.marker.visible) {
-        this.marker.position.set(previous.x+.401,0,previous.y-.185);
+        this.marker.position.set(previous.x+.55,0,previous.y-.185);
         this.pennant.rotation.y=this.store.prefs.reduced?0:sin(now*.003)*.33;
       }
       const moto=!!s.gear.motor&&!duel, baggage=N.weight(s.bag), heavy=N.heavy(s);
@@ -82499,7 +82755,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       const cold=!(s.heat>22||N.home(s))&&!this.store.prefs.reduced;
       root.position.set(point.x,0,point.y);
       root.rotation.y=face;
-      root.scale.setScalar(1.043);
+      root.scale.setScalar(duel?1.043:1.272);
       body.position.y=bounce+(moto?.316:0);
       body.rotation.x=moto?.159:heavy?.183:moving?.093:0;
       body.rotation.z=cold?sin(now*.043)*.035:stride*.08;
@@ -82530,68 +82786,51 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
         dog.visible=N.wolfHere(s,p);
         if(!dog.visible) continue;
         const meet=s.fight?.site===p.id;
-        const x=meet?p.x+.998:p.x-.34;
-        dog.position.set(x-(meet?.293*attack:0),idle*.013,meet?p.y-.77+.281*attack:p.y+.547);
+        const x=meet?point.x+1.16:p.x-.34;
+        const y=meet?point.y-.61:p.y+.547;
+        const away=meet?0:clamp(0,(1.08-Math.hypot(point.x-x,point.y-y))/.53,1);
+        dog.position.set(x-(meet?.293*attack:0)+away*.93,idle*.013,y+(meet?.281*attack:0)-away*.28);
         dog.rotation.y=Math.atan2(point.x-dog.position.x,point.y-dog.position.z);
         dog.rotation.x=meet?-.14*attack:0;
         dog.scale.setScalar(meet?1.31:1.04);
       }
     }
-    // Зона касаний совпадает с проекцией моделей, включая вершины дальних строений.
-    hits(s) {
-      this.hitList=[];
-      const put=(p,target,w,h)=>{if(p.vis && p.y>this.horizon*.91) this.hitList.push({...p,target,w,h});};
-      for(const k of Object.keys(s.caches)){
-        const [x,y]=k.split(',').map(Number);
-        put(this.project(x+.24,y-.105,.25),{x,y,cache:true},25,26);
-      }
-      for(const i of SITES.map((p,i)=>i).sort((a,b)=>SITES[b].y-SITES[a].y)){
-        const p=SITES[i], o=this.sites[i], m=o.position;
-        const center=this.project(m.x,m.z,p.model==='beacon'||p.model==='light'?1.31:.528);
-        const unit=abs(this.project(m.x+.55,m.z,.528).x-center.x);
-        put(center,p,max(18,unit*(p.id==='plane'?2.36:1.49)),max(19,unit*(p.model==='beacon'||p.model==='light'?2.36:1.36)));
-        put(this.project(p.x,p.y),p,max(14,.79*unit),max(13,.59*unit));
-      }
-    }
-    drawTrail(c,route,now,s) {
-      const reduced=this.store.prefs.reduced;
-      let j=0;
-      for(const tile of route){
-        const p=this.project(tile.x,tile.y,.044);
-        if(!p.vis || p.y<this.horizon+31 || tile.y===s.y-1&&tile.x===s.x || p.y>this.H-88) continue;
-        const r=clamp(2.3,(p.y/this.H)*7.84,5.32);
-        const pulse=reduced?0:.78*sin(now*.005-j*.651);
-        dot(c,p.x,p.y+1,r+2,r*1.04,cssPalette.deep+'67');
-        dot(c,p.x,p.y,r+1.6,r,cssPalette.snow);
-        dot(c,p.x,p.y,r-.21+pulse*.5,r*.687,cssPalette.route);
-        j++;
-      }
-      const goal=route[route.length-1];
-      if(!goal) return;
-      const p=this.project(goal.x,goal.y,.012), rad=clamp(10,p.y*.038,23)+(reduced?0:sin(now*.005)*2);
-      if(!p.vis || p.y<this.horizon+25 || p.y>this.H-88 || goal.x===s.x&&goal.y===s.y-1) return;
-      c.beginPath(); c.ellipse(p.x,p.y,rad,rad*.53,0,0,TAU);
-      c.lineWidth=2.3;c.strokeStyle=cssPalette.route;c.stroke();
-    }
-    effects(s,now,point,move,progress,route,duel,t) {
+    effects(s,now,point,move,progress,duel,t) {
       const c=this.snow,w=this.W,h=this.H;
       c.clearRect(0,0,w,h);
       const animated=!this.store.prefs.reduced,n=animated?now:0;
       const hero=this.project(point.x,point.y);
       if(!duel&&this.store.screen==='game') {
-        // Четыре маленьких неглубоких лунки. Тап рядом — ровно один шаг.
-        if(!move && !this.pan.x&&!this.pan.y) for(const d of N.neighbors(s)){
-          if(d.y<s.y) continue;
-          const p=this.project(d.x,d.y,.018);
-          dot(c,p.x,p.y,6.43,4.35,'#52779572');
-          dot(c,p.x,p.y+1.02,5.64,3.83,'#f8feffdd');
+        // Блики у физической добычи и пульсирующий ободок на земле.
+        for(const b of N.BUNDLES){
+          if(!s.bundles[b.bundle])continue;
+          const p=this.project(b.x,b.y,.09),r=abs(this.project(b.x+.62,b.y).x-p.x);
+          if(!p.vis||p.y<this.horizon||p.y>h+r||p.x<-r||p.x>w+r)continue;
+          const f=1+.046*sin(n*.005+b.bundle);
+          blob(c,p.x,p.y,r*1.64,'#ffd7432b','#ffd32000');
+          c.beginPath();c.ellipse(p.x,p.y,r*f,r*.77*f,0,0,TAU);
+          c.lineWidth=4;c.strokeStyle='#b35a1499';c.stroke();
+          c.lineWidth=2.3;c.strokeStyle='#ffda47';c.stroke();
+          for(let j=0;j<3;j++){
+            const l=(n*.00083+j*.338+b.bundle*.42)%1;
+            const x=p.x+(j===0?-.63:j===1?.7:.16)*r,y=p.y-r*(.3+l);
+            const d=sin(l*PI)*4.6;
+            polygon(c,[[x,y-d*1.4],[x+d*.23,y-d*.21],[x+d,y],[x+d*.23,y+d*.21],[x,y+d*1.4],[x-d*.23,y+d*.21],[x-d,y],[x-d*.23,y-d*.21]],'#fffcd2');
+          }
         }
-        this.drawTrail(c,route,n,s);
+        if(move){
+          const a=Math.atan2(move.to.y-move.from.y,move.to.x-move.from.x);
+          const r=(39+Math.max(0,-sin(a))*32)/this.zoom;
+          c.save();c.translate(hero.x,hero.y);c.scale(1,.86);c.rotate(a);
+          c.lineJoin='round';c.lineWidth=2.25;
+          polygon(c,[[r+12,0],[r-2,8],[r+1,0],[r-2,-8]],'#fffdec');
+          c.strokeStyle='#32465ccc';c.stroke();c.restore();
+        }
       }
       if(move && animated) {
         for(let i=0;i<12;i++){
           const a=(progress*2+i/12)%1,dir=i%2?1:-1;
-          const p=this.project(point.x-a*(move.to.x-move.from.x)*.39,point.y-a*(move.to.y-move.from.y)*.45,.038);
+          const p=this.project(point.x-a*sin(this.store.face)*.44,point.y-a*cos(this.store.face)*.44,.038);
           c.globalAlpha=1-a;
           dot(c,p.x+dir*(6+i*.91)*a,p.y-(8+i)*sin(a*PI),1.2+(i%3)*.65,1.53,'#ffffff');
         }
@@ -82684,6 +82923,12 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
         const v=clamp(0,(now-fx.at)/fx.ms,1),p=this.project(fx.x,fx.y,fx.h||.67);
         if(!p.vis||v===1) continue;
         c.globalAlpha=1-v*v;
+        if(fx.id==='wood'){
+          const y=p.y-36-v*39;
+          c.save();c.lineJoin='round';c.lineWidth=5;c.strokeStyle='#422816';
+          c.font='1000 21px Nunito, sans-serif';c.textAlign='center';c.fillStyle='#ffdc68';
+          c.strokeText('+1',p.x+33,y);c.fillText('+1',p.x+33,y);c.restore();
+        }
         for(let j=0;j<17;j++){
           const a=j*6.28/17,dx=cos(a)*v*(26+20*(j%3)),dy=sin(a)*v*30-55*v+52*v*v;
           dot(c,p.x+dx,p.y+dy,1.5+2*(1-v),2+2*(1-v),j%3?'#ffc93c':'#fff9c1',a);
@@ -82691,34 +82936,21 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
         c.globalAlpha=1;
       }
     }
-    // Если снизу открылся лоток припасов, оставляем фигурку и находку в кадре.
+    // Сдвиг камеры допустим лишь при открытии нижнего окна.
     followSheet(now){
-      const game=this.store, s=game.screen;
-      const lift=s==='loot'||(s==='home'&&game.tab==='base')||s==='beacon'||s==='win'||s==='lose';
-      const card=lift?document.getElementById('card'):null;
-      const state=game.s,prev=state.prev;
-      const travel=!!prev&&!N.home(state)&&!state.fight&&!game.finale;
-      // При ходе на юг освобождаем место под ногами, на восток и запад —
-      // сбоку. Север остаётся наверху, поэтому управление никогда не меняет ось.
-      const lead=travel&&!lift?(state.x-prev.x)*.59:0;
-      const goal=lift?clamp(.377,1-(card.offsetHeight+44)/(this.H*this.scale),.662)
-        :travel&&state.y>prev.y?.536:.662;
-      if(this.toLead!==lead){
-        this.fromLead=this.lead??0;this.toLead=lead;this.leadStart=now;
+      const game=this.store,s=game.screen;
+      const lift=['loot','return','beacon','win','lose'].includes(s)||(s==='home'&&game.tab==='base');
+      const goal=lift?clamp(.321,1-(document.getElementById('card').offsetHeight+44)/(this.H*this.scale),CFG.height):CFG.height;
+      if(this.toAnchor!==goal){
+        this.fromAnchor=this.anchor??CFG.height;this.toAnchor=goal;this.anchorStart=now;
       }
-      this.lead=mix(this.fromLead,lead,game.prefs.reduced?1:ease(clamp(0,(now-this.leadStart)/304,1)));
-      if(this.toAnchor!==goal) {
-        this.fromAnchor=this.anchor??.662;this.toAnchor=goal;this.anchorStart=now;
-      }
-      const p=game.prefs.reduced?1:ease(clamp(0,(now-this.anchorStart)/257,1));
+      const p=game.prefs.reduced?1:ease(clamp(0,(now-this.anchorStart)/213,1));
       this.anchor=mix(this.fromAnchor,goal,p);
     }
     draw(now){
       const game=this.store,s=game.s,m=game.move;
-      const f=m?clamp(0,(now-m.at)/m.ms,1):1, phase=game.prefs.reduced?1:f;
-      const point=m?{x:mix(m.from.x,m.to.x,phase),y:mix(m.from.y,m.to.y,phase)}:N.pos(s);
-      const t=m?mix(s.time-m.dt,s.time,ease(phase)):s.time;
-      const duel=!!s.fight&&!m;
+      const phase=(s.steps/(s.gear.skis?.971:.649))%1;
+      const point=N.pos(s), t=s.time, duel=!!s.fight;
       const progress=game.finale?clamp(0,(now-game.finale.at)/game.finale.ms,1):0;
       const zoom=duel?.562:this.zoom+(game.finale?.44*ease(min(1,progress*3)):0);
       this.aircraft.visible=!!game.finale;
@@ -82730,21 +82962,14 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
         this.aircraft.userData.rotor.rotation.x=now*.059;
       }
       this.beaconLamp.intensity=s.won?3.5+sin(now*.005):0;
-      let angle=duel?2.379:game.finale?.74:game.face;
-      if(m&&m.prevFace!=null&&!game.prefs.reduced) {
-        const a=angle-m.prevFace;
-        angle=m.prevFace+Math.atan2(sin(a),cos(a))*ease(min(1,phase*m.ms/CFG.turnMS));
-      }
+      const angle=duel?2.379:game.finale?.74:game.face;
       this.followSheet(now);
-      const look={x:point.x+this.lead,y:point.y};
-      const shape=[this.lead,s.day,s.steps,s.x,s.y,s.time,s.heat,game.rev,phase,this.anchor,this.pan.x,this.pan.y,zoom,duel,angle,game.prefs.reduced?0:Math.floor(now/(this.renderer.cpu&&!game.finale&&!game.battleFx?80:40))].join(',');
+      const shape=[s.day,s.steps,s.x,s.y,s.time,s.heat,game.rev,phase,this.anchor,zoom,duel,angle,!!m,game.prefs.reduced?0:Math.floor(now/(this.renderer.cpu&&!game.finale&&!game.battleFx?80:40))].join(',');
       if(shape!==this.drawKey) {
         this.drawKey=shape;
-        this.camera(look,zoom,duel);
+        this.camera(point,zoom,duel);
         this.setTime(t,point.x,point.y,zoom);
         this.scenery(s,point);
-        const counts=this.trails.userData.footfalls;
-        if(counts)this.trails.geometry.setDrawRange(0,counts[Math.round(phase*4)]);
         this.pose(s,point,phase,now,m,angle,duel);
         const shadowKey=[s.day,s.time,game.rev,Math.floor(phase*7),s.x,s.y,angle,duel].join('/');
         if(shadowKey!==this.shadowKey){ this.renderer.shadowMap.needsUpdate=true; this.shadowKey=shadowKey; }
@@ -82757,9 +82982,8 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
           }
         }
         this.frame++;
-        this.hits(s);
       }
-      this.effects(s,now,point,m,phase,game.guiding?game.path:[],duel,t);
+      this.effects(s,now,point,m,phase,duel,t);
     }
   }
   const cssPalette={deep:css('ink')||'#16344a',snow:css('snow')||'#fffdf1',route:css('route')||'#eb6b24'};
@@ -82894,12 +83118,16 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       path([[a-k,b+k*.47],[a,b-k],[a+k,b+k*.47]],'#8f8b77',.86,'#aaa490');
       path([[a-k*.42,b-k*.36],[a,b-k],[a+k*.4,b-k*.34],[a,b-k*.61]],'#f7f6da',.69,'#fffceb');
     }
-    const cord=(a,b)=>{const [x,y]=P(a,b);return {x,y};};
-    for(const [edge,v] of Object.entries(s.tracks)){
-      const line=edge.split('|').map(k=>P(...k.split(',').map(Number)));
-      const road=v.n>=CFG.road;
+    for(const t of s.tracks){
+      const road=t.n>=CFG.road,d=CFG.printGap*.61;
+      const line=[P(t.x-t.dx*d,t.y-t.dy*d),P(t.x+t.dx*d,t.y+t.dy*d)];
       if(road){path(line,'#745437',5*u);path(line,'#ffe997',2.2*u);}
-      else{c.setLineDash([2.6,2.9]);path(line,v.day===s.day?'#355c6c':'#977c5788',2);c.setLineDash([]);}
+      else if(t.day===s.day)path(line,'#355c6c',1.7);
+      else path(line,'#977c574d',1);
+    }
+    for(const p of N.BUNDLES)if(s.bundles[p.bundle]){
+      const [x,y]=P(p.x,p.y);
+      circle(x,y,4.3,'#894321');circle(x,y,2.8,'#ffb634');
     }
     if(s.firstNoon){
       const [x,y]=P(s.firstNoon.x,s.firstNoon.y);
@@ -82923,7 +83151,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     const out=[];
     const width=Math.max(19,Math.min(tile*2.15,31));
     function spot(p){
-      let {x,y}=cord(p.x,p.y);
+      let [x,y]=P(p.x,p.y);
       if(p.id==='plane'){ x+=tile*.56; y-=dy*.28; }
       if(p.id==='depot'){ x+=dx*.43; y-=dy*.68; }
       if(p.id==='station'){ x+=dx*.51; y-=dy*.32; }
@@ -82932,10 +83160,10 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       const marked=!!(p.cache||p.wolf&&!s.cleared[p.id]);
       const name=p.name,id=p.id;
       const goal=selected&&dist(p,selected)===0&&!!selected.cache===!!p.cache;
-      const empty=p.loot&&volume(p.loot)&&!volume(s.stock[id]);
+      const empty=id==='shed'?!s.bundles.some(Boolean):p.loot&&volume(p.loot)&&!volume(s.stock[id]);
       const special=atlasLabels[id];
       if((special && !(id==='home'&&s.caches['1,0']))) {
-        const right=['plane','beacon','home'].includes(id);
+        const right=['plane','beacon','home','light'].includes(id);
         const k=right?1:-1;
         const yy=id==='plane'?y-6:id==='home'?y-2:id==='depot'?y-4:y;
         label(x+k*(width*.52+4),yy,special||name,'#294c59',Math.min(13,Math.max(10,tile*.95)),right?'left':'right');
@@ -82987,7 +83215,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
   const $=id=>document.getElementById(id);
   const stick=$('stick'), fingers=new Map(), heldKeys=new Map();
   let pinch=null,steering=null;
-  const started=performance.now(), SAVE='noon-signal.v1';
+  const started=performance.now(), SAVE='noon-signal.v2';
   const clamp=(a,b,c)=>Math.min(c,Math.max(a,b));
   const stats=(...pairs)=>'<div class="statgrid">'+pairs.map(([v,k])=>'<div class="stat"><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>';
   const pic=(id,n=24)=>id?icon(id,n):'';
@@ -83001,19 +83229,27 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     try {
       const o=JSON.parse(localStorage.getItem(SAVE));
       const s=o?.s;
-      if(s && s.stock && N.passable(s) && Number.isFinite(s.time) && SITES.every(p=>s.stock[p.id])) return o;
+      if(s && s.stock && Array.isArray(s.tracks)&&Array.isArray(s.bundles)&&N.passable(s)&&Number.isFinite(s.time)&&SITES.every(p=>s.stock[p.id]))return o;
+      // Игровой мир v1 остаётся нетронутым. Громкость, отключение звука
+      // и настройку движения уважаем и при первом открытии новой версии.
+      const prev=JSON.parse(localStorage.getItem('noon-signal.v1'))?.prefs;
+      if(prev){
+        const prefs={};
+        for(const k of ['music','fx','muted','reduced'])if(typeof prev[k]===typeof defaults[k])prefs[k]=prev[k];
+        return {prefs};
+      }
     } catch {}
     return {};
   }
   const saved=load();
   const G={
     s:saved.s||N.createState(),prefs:{...defaults,...saved.prefs},screen:'game',
-    target:null,path:[],move:null,rev:0,walking:false,waitUntil:0,face:saved.face??-.35,
+    target:null,job:null,move:null,rev:0,face:saved.face??-.35,
     cue:'',cueEnd:0,toastEnd:0,bursts:[],revHud:'',battleFx:null,freezeInput:0,
     tab:'',lastScreen:'game',selected:null,rehearsal:null,
-    paused:false,speed:1,offset:0,guiding:false,labels:'',fxLog:[],deferred:null
+    paused:false,speed:1,offset:0,labels:'',fxLog:[],stepSound:0,saveAt:0
   };
-  const time=()=>performance.now()+G.offset;
+  const time=()=>G.virtual??(performance.now()+G.offset);
   const audio=new N.Soundscape(G.prefs,log);
   function save() {
     try {
@@ -83032,14 +83268,14 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
   }
   function burst(id,site=G.s,ms=670){
     const t=time(); fx(id,ms,t);
-    G.bursts.push({at:t,ms,...pos(site)});
+    G.bursts.push({id,at:t,ms,...pos(site)});
     buzz(13);
   }
   function toast(txt,ms=CFG.toastMS) {
     toastNode.hidden=false; toastNode.textContent=txt;
     G.toastEnd=time()+ms;
   }
-  const firstSite=()=>G.s.caches[key(G.s.x,G.s.y)];
+  const firstSite=()=>G.s.caches[N.cacheKey(G.s)];
   function cue(id,ic,title,detail='',warn=false,duration=CFG.cueMS) {
     const node=$('cue');
     G.cue=id; G.cueEnd=time()+duration; fx(id,duration);
@@ -83056,52 +83292,34 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
   }
   function available(p) {return G.s.stock[p.id] && volume(G.s.stock[p.id]);}
   function cacheAt(x,y){return {x,y,name:'Тайник',model:'cache',cache:true};}
-  function place(p) {
-    return p.cache?'Тайник':at(p)?.name||'Снег';
+  function objective(){return N.goal(G.s).point;}
+  function aim(p){
+    G.target=p||null; G.revHud=''; G.labels='';
   }
-  function objective(){
+  function autoAim(){aim(null);}
+  function reached(p){
+    if(!p)return false;
     const s=G.s;
-    if(s.won) return SITES.find(p=>p.loot && available(p)&&!s.visits[p.id])||byId.shed;
-    if(!s.stash.battery) {
-      if(available(byId.shed)&&!s.visits.shed&&!s.stash.wood) return byId.shed;
-      return partLocation(s,'battery');
-    }
-    const order=['tent','truck','log','station'];
-    if(!s.gear.skis && !s.gear.motor && (s.stash.cloth||0)<2 && available(byId.tent)) return byId.tent;
-    if(!(s.gear.skis||s.gear.motor) && !(s.stash.wood>=3)) {
-      const wood=['shed','log','mill'].map(k=>byId[k]).find(p=>s.stock[p.id].wood);
-      if(wood) return wood;
-    }
-    if(!s.gear.motor && !s.stash.lens && !N.canCraft(s,'motor')){
-      const missing=order.slice(1).map(k=>byId[k]).find(p=>!s.visits[p.id] && available(p));
-      if(missing) return missing;
-    }
-    for(const id of ['lens','wire']) if(!s.stash[id]) return partLocation(s,id);
-    return s.visits.lodge||s.restedAt==='lodge'?byId.beacon:byId.lodge;
+    if(p.id)return at(s)?.id===p.id;
+    if(p.cache)return N.cacheKey(s)===key(p.x,p.y);
+    if(p.bundle!=null)return !s.bundles[p.bundle];
+    return dist(p,s)<.47;
   }
-  function aim(p,guiding=false) {
-    G.guiding=guiding;
-    G.target=p; G.path=p?route(G.s,p):[]; G.revHud=''; G.labels='';
+  function mission(){
+    const job=N.goal(G.s),p=G.target;
+    if(p&&reached(p))G.target=null;
+    if(!G.target||job.kind==='craft'||(job.point&&dist(job.point,p)<.01))return job;
+    return {kind:'pin',point:p,icon:p.model||'flag',title:p.name||'Моя метка',detail:'Метка на карте'};
   }
-  function autoAim(){
-    const s=G.s;
-    if(s.fight||s.lost||home(s)&&s.today) aim(null);
-    else if(home(s)) aim(objective());
-    else if(at(s)?.id==='lodge' && !s.today && signalReady(s)) aim(byId.beacon);
-    else aim(byId.home);
-  }
-
   const view=G.view=new N.Valley(G);
   function fit() {
     view.fit(); G.labels=''; G.revHud='';
     if(G.screen==='map') redrawMap();
   }
   function center(resetZoom=false) {
-    view.pan.x=0; view.pan.y=0;
-    if(resetZoom) view.zoom=1.054;
+    if(resetZoom) view.zoom=1;
     G.revHud=''; G.labels='';
   }
-  const panned=()=>Math.abs(view.pan.x)+Math.abs(view.pan.y)>.13;
   function ring(t) {
     const a=clamp(0,(t-CFG.start)/(CFG.dusk-CFG.start),1);
     let ticks='';
@@ -83113,12 +83331,30 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       '<g transform="rotate('+(a*216-108)+' 25 25)"><path d="M25 8l3 18h-6Z" fill="#db4723" stroke="#993b20" stroke-width=".8"/></g>'+
       '<circle cx="25" cy="25" r="3.3" fill="#2b3843" stroke="#b28848" stroke-width="1"/></svg>';
   }
+  // При движении стрелка и шкалы обновляются на месте. Во время касания
+  // кнопки остаются теми же элементами, даже если изменилось время дня.
   function header(){
-    const s=G.s,warm=s.heat/CFG.heat, fed=s.food/N.totalFood(s);
-    const bar=(f,ic,cls)=>'<span class="gauge">'+icon(ic)+'<span class="bar '+cls+(f<.23?' danger':'')+'"><i style="--val:'+100*f+'%"></i></span></span>';
-    $('hud').innerHTML='<div class="topline panel">'+btn('journal',ring(s.time)+'<span class="when"><small>День '+s.day+'</small><b>'+clockText(s.time)+'</b></span>','watch','','aria-label="День '+s.day+', '+clockText(s.time)+'. Журнал походов"')+
-      '<span class="divider"></span>'+btn('bag',bar(warm,'fire','heat')+bar(fed,'food','grub'),'gauges','','aria-label="Тепло '+Math.round(warm*100)+'%, сытость '+Math.round(fed*100)+'%. Рюкзак"')+'</div>'+
-      btn('menu',icon('pause',28),'metal','','aria-label="Пауза и настройки"');
+    const s=G.s,hud=$('hud');
+    if(!hud.firstChild){
+      const bar=(ic,cls,label)=>'<span class="gauge">'+icon(ic)+'<b>'+label+'</b><span id="'+cls+'" class="bar '+cls+'"><i></i></span></span>';
+      hud.innerHTML='<div class="topline panel">'+btn('journal',ring(s.time)+'<span class="when"><small id="day"></small><b id="clock"></b></span>','watch','','title="Журнал походов"')+
+        '<span class="divider"></span>'+btn('bag',bar('fire','heat','Тепло')+bar('food','grub','Еда'),'gauges','','title="Запасы в рюкзаке"')+'</div>'+
+        btn('menu',icon('pause',28),'metal','','aria-label="Пауза и настройки"');
+    }
+    const now=clockText(s.time),day='День '+s.day;
+    if($('day').textContent!==day)$('day').textContent=day;
+    if($('clock').textContent!==now){
+      $('clock').textContent=now;
+      const a=clamp(0,(s.time-CFG.start)/(CFG.dusk-CFG.start),1);
+      hud.querySelector('svg g').setAttribute('transform','rotate('+(a*216-108)+' 25 25)');
+    }
+    for(const [id,f] of [['heat',s.heat/CFG.heat],['grub',s.food/N.totalFood(s)]]){
+      const el=$(id),val=Math.round(100*f)+'%';
+      if(el.dataset.value!==val){
+        el.dataset.value=val;el.style.setProperty('--val',val);
+        el.classList.toggle('danger',f<.23);
+      }
+    }
   }
   function terrainText(n){
     if(n===2) return 'Дорога';
@@ -83136,93 +83372,109 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       btn('wolf:scare','Крикнуть',attack?'secondary':'action')+
       btn('wolf:guard','Защита',attack?'action':'secondary')+fire+'</div></div>';
   }
-  // В поле всегда доступен ручной шаг. Указанный на карте путь можно остановить.
   function dock(){
-    const s=G.s,p=at(s),busy=G.walking||G.move;
-    const auto=G.walking||G.move&&!G.move.manual;
-    const walking=!G.finale&&!auto&&!s.fight&&!s.lost;
-    stick.hidden=!walking||G.screen!=='game';
-    stick.classList.toggle('teach',!s.steps);
-    $('dock').classList.toggle('manual',walking);
-    if(G.finale) {
-      $('dock').innerHTML='<div class="flypanel panel">'+icon('plane',35)+'<span>«Видим ваш огонь!»</span>'+btn('skip','Дальше','mini soft')+'</div>';
-      $('tools').innerHTML='';return;
+    const s=G.s,job=G.job,p=at(s),cache=firstSite();
+    const active=G.screen==='game'&&!s.fight,tools=$('tools'),slot=$('dock');
+    stick.hidden=$('mission').hidden=!active;
+    $('lesson').hidden=!active||s.steps>.05||!!steering;
+    $('pace').hidden=!active||!s.away;
+    tools.innerHTML='';
+    slot.className='';
+    if(!active) {
+      slot.innerHTML=G.finale?'<div class="flypanel panel">'+icon('plane',35)+'Сигнал принят'+btn('skip','Дальше','mini')+'</div>':s.fight?duelDock():'';
+      return;
     }
-    if(s.fight&&!G.move) { $('dock').innerHTML=duelDock(); $('tools').innerHTML=''; return; }
-    let note='',main='<span></span>',ic='flag',warn=false;
-    if(auto){
-      const sub=G.move?terrainText(G.move.surface)+' · '+G.move.dt+' мин':s.lastStep+' мин за шаг';
-      main=btn('stop',icon('stop',36)+'<span class="words">Стоп<small>'+sub+'</small></span>','action stop');
-    }else if(!s.steps) note=matchMedia('(pointer: fine)').matches?'Потяни вверх или зажми W':'Потяни вверх';
-    else if(!home(s)&&s.heat<26){note='Замерзаю';ic='snow';warn=true;}
-    else if(!home(s)&&!s.food){note='Голодно';ic='food';warn=true;}
-    else if(nearby(s)&&!busy){note='Рядом волк';ic='wolf';warn=true;}
-    else if(G.move) {
-      note=terrainText(G.move.surface)+' · '+G.move.dt+' мин';
-      ic=s.gear.motor?'motor':s.gear.skis?'skis':'boot';
+    const count=job.need?'<b class="tally"><strong>'+job.have+'</strong> / '+job.need+'</b>':'';
+    const unpin=job.kind==='pin'?btn('unpin',icon('close',20),'unpin','','aria-label="Снять метку"'):'';
+    const goalIcon=job.kind==='back'?'home':job.icon;
+    const here=reached(job.point);
+    const title=here&&job.kind==='part'?'Забери '+({battery:'аккумулятор',lens:'линзу',wire:'катушку'})[job.item]:
+      here&&job.kind==='supply'?'Забери '+(job.item==='parts'?'детали':'дерево'):job.title;
+    let hint=here&&['part','supply'].includes(job.kind)?'Нажми «Взять» рядом с рюкзаком':job.detail;
+    if(job.kind==='wood'&&job.point?.bundle!=null){
+      if(job.have===1)hint='Пока стоишь, время тоже стоит';
+      if(job.have===2)hint='Ещё одна связка — и домой';
     }
-    else if(G.rehearsal) note='Проба';
-    const caption=!s.steps?'teach':warn?'alert':'';
-    const bag=btn('bag',icon('bag',38)+'<span>'+weight(s.bag)+' / '+capacity(s)+' кг</span>','slot panel'+(heavy(s)?' loaded':''),'','aria-label="Рюкзак, '+weight(s.bag)+' из '+capacity(s)+' кг"');
-    $('dock').innerHTML=(note?'<div class="status '+caption+'">'+(s.steps?icon(ic,19):'')+note+'</div>':'')+
-      '<div class="tray">'+btn('map',icon('map',38)+'<span>Карта</span>','slot panel')+main+bag+'</div>';
-    let left='',right='';
-    if(!busy && home(s)){
-      const ready=Object.keys(GEAR).some(id=>N.canCraft(s,id));
-      left=btn('home',icon('home',27)+'Дом'+(s.points||ready?badge(s.points||'!'):''),'tool tool-caption');
-      if(s.today)right=btn('sleep',icon('bed',27)+'До утра','tool tool-caption');
+    $('mission').innerHTML=icon(goalIcon,36)+'<span><b>'+title+'</b><small>'+hint+'</small></span>'+count+unpin;
+    const mass=weight(s.bag);
+    const bag=btn('bag',icon('bag',36)+'<span>'+mass+' / '+capacity(s)+' кг</span>','slot panel'+(heavy(s)?' loaded':''),'','aria-label="Рюкзак, '+mass+' из '+capacity(s)+' кг"');
+    const map=btn('map',icon('map',36)+'<span>Карта</span>','slot panel');
+    let action='';
+    if(home(s)){
+      if(N.canCraft(s,'skis'))action=btn('reward','Сделать лыжи','action','skis');
+      else if(job.kind==='craft'&&job.item==='motor')action=btn('motor','Снегоход','action','motor');
+      else if(s.today&&s.time>CFG.start+40) action=btn('home','В зимовье','action','home');
+      else action=btn('home','Дом'+(s.points?badge(s.points):''),'action cabin','home');
+    }else if(p?.id==='beacon'&&!s.won&&signalReady(s))action=btn('signal','Подать сигнал','action','beacon');
+    else if(camp(s)&&s.today&&signalReady(s))action=btn('sleep','Переночевать','action','bed');
+    else if(cache||p&&(available(p)||camp(s)||p.id==='beacon')){
+      const part=job.item;
+      const qty=part?Math.min(cache?.[part]||s.stock[p?.id]?.[part]||0,job.qty||1,Math.floor((capacity(s)-mass)/ITEMS[part].kg)):0;
+      if(qty)action=btn('pickup:'+part+(cache?.[part]?':cache:':':site:')+qty,'Взять · '+qty*ITEMS[part].kg+' кг','action',part);
+      else action=btn('loot',cache?'Тайник':camp(s)?'В приют':p.id==='beacon'?'К маяку':'Осмотреть','action',cache?'cache':p.model);
     }
-    if(!busy&&!home(s)) {
-      if(G.guiding&&G.path.length&&G.target?.id!=='home') {
-        left=btn('follow',icon('boot',25)+'Дальше','tool tool-caption quick');
-      }else left=btn(G.target?.id==='home'&&G.path.length?'follow':'toward:home',icon('home',27)+'Домой','tool tool-caption');
-      if(firstSite())right=btn('loot',icon('cache',27)+'Тайник','tool tool-caption quick');
-      else if(camp(s)) right=btn('loot',icon('bed',27)+'Приют','tool tool-caption');
-      else if(p?.id==='beacon')right=btn('loot',icon('beacon',27)+'Вышка','tool tool-caption quick');
-      else if(p&&available(p))right=btn('loot',icon('cache',27)+'Взять','tool tool-caption quick');
-    }
-    if(panned()||!right&&Math.abs(view.zoom-1.054)>.02) right=btn('center',icon('focus',26),'tool','','aria-label="К герою"');
-    $('tools').innerHTML=left+(right?(left?'':'<span></span>')+right:'');
+    const quick=[];
+    if(!home(s)&&(camp(s)||cache||p&&available(p))&&action&&!action.includes('data-do="loot"'))
+      quick.push(btn('loot','Припасы','tool tool-caption','cache'));
+    if(!home(s)&&s.bag.tea&&s.heat<58) quick.push(btn('use:tea','Чай','tool tool-caption','tea'));
+    if(!home(s)&&s.bag.ration&&s.food<180) quick.push(btn('use:ration','Поесть','tool tool-caption','ration'));
+    if(Math.abs(view.zoom-1)>.035) quick.push(btn('center',icon('focus',25),'tool','','aria-label="Исходный масштаб"'));
+    tools.innerHTML=quick.join('');
+    slot.className='manual';
+    slot.innerHTML='<div class="hand">'+(action?'<div class="near">'+action+'</div>':'')+'<div class="pockets">'+map+bag+'</div></div>';
   }
   function refresh(force=false) {
-    const s=G.s,tag=[G.rev,G.walking,!!G.move,G.move?.surface,G.move?.dt,panned(),Math.abs(view.zoom-1.054)>.02,G.target?.id,G.path.length,s.fight?.turn,G.screen].join('|');
-    if(!force && tag===G.revHud) return;
-    G.revHud=tag; header(); dock();
-    $('frame').classList.toggle('reduce',!!G.prefs.reduced);
+    const s=G.s;
+    G.job=mission();
+    const job=G.job,p=at(s);
+    header();
+    const tag=[G.rev,job.title,job.detail,job.have,job.qty,p?.id,reached(job.point),N.cacheKey(s),s.away,s.steps>.05,s.time>CFG.start+40,
+      s.heat<58,s.food<180,Math.abs(view.zoom-1)>.035,s.fight?.turn,G.screen].join('|');
+    if(force||tag!==G.revHud){
+      G.revHud=tag;
+      dock();
+      $('frame').classList.toggle('reduce',!!G.prefs.reduced);
+    }
     $('frame').classList.toggle('night',night(s));
+    if(!$('pace').hidden){
+      const el=$('pace'),km=N.km(dist(s,byId.home)),rate=N.pace(s,s.lastFloor);
+      const note=km+' от дома · '+rate+' мин/км';
+      if(el.textContent!==note) el.textContent=note;
+    }
   }
   function labels(){
-    const s=G.s,box=$('labels');
-    if(G.screen!=='game'||s.fight||s.lost||G.walking||G.move){
-      if(box.innerHTML) box.replaceChildren(); G.labels=''; return;
+    const el=$('labels'),s=G.s,job=G.job,p=job?.point;
+    if(G.screen!=='game'||s.fight||!p||reached(p)){
+      el.hidden=true;return;
     }
-    const entries=[],placed=[];
-    function tag(p,ic,label,cls,h,dx=0,dz=0){
-      const o=view.project(p.x+dx,p.y+dz,h);
-      const width=label?Math.min(231,49+label.length*8.6):38;
-      if(!o.vis || o.x<8 || o.x>view.W-8 || o.y<view.horizon+31 || o.y>view.H*.817) return;
-      const x=Math.round(clamp(7+width/2,o.x,view.W-7-width/2));
-      const y=Math.round(o.y);
-      if(placed.some(q=>Math.abs(x-q.x)<(q.w+width)/2+4 && Math.abs(y-q.y)<41)) return;
-      placed.push({x,y,w:width});
-      entries.push(btn('point:'+p.x+':'+p.y,icon(ic,22)+label,'tag '+cls+(label?'':' tiny'),'','style="left:'+100*x/view.W+'%;top:'+100*y/view.H+'%" aria-label="'+p.name+'"'));
+    el.hidden=false;
+    const foot=view.project(s.x,s.y),a=view.project(p.x,p.y,.1);
+    const w=view.W,h=view.H,scale=view.scale;
+    const u=a.x-foot.x,v=a.y-foot.y;
+    const top=($('mission').offsetTop+$('mission').offsetHeight+34)/scale;
+    const low=!$('cue').hidden?$('cue'):!$('pace').hidden?$('pace'):$('dock');
+    const bottom=(low.offsetTop-38)/scale,pad=32/scale;
+    // На самой находке только шеврон. Вне экрана стрелка на кромке
+    // следует истинному направлению, даже если цель точно за спиной.
+    const off=!a.vis||a.x<pad||a.x>w-pad||a.y<top+26||a.y>bottom;
+    const ic=job.kind==='back'?'home':job.icon;
+    const code=[off,ic,p.x,p.y].join('/');
+    if(code!==G.labels || !el.firstChild){
+      G.labels=code;
+      el.innerHTML=off?'<div class="edge">'+icon(ic,30)+'<i></i></div>':
+        '<div class="chevron"><svg viewBox="0 0 42 32"><path d="M3 4Q3 1 7 3L21 10 35 3Q40 1 39 6L34 16 21 28 8 16Z" fill="#ffc638" stroke="#743a1e" stroke-width="2.7" stroke-linejoin="round"/><path d="M7 6 21 13 35 6" fill="none" stroke="#fff1a4" stroke-width="3" stroke-linecap="round"/></svg></div>';
     }
-    const goal=G.target;
-    if(goal&&G.path.length&&!panned()&&dist(goal,s)>1&&goal.id!=='home'&&goal.id){
-      tag(goal,goal.model,goal.name,'goal',goal.id==='shed'?1.68:1.55,N.modelSide(goal)*1.24);
+    const node=el.firstChild;
+    let x=a.x, y=a.y;
+    if(off){
+      const f=Math.min(1,(w*.5-pad)/Math.max(.001,Math.abs(u)),v<0?(foot.y-top)/-v:(bottom-foot.y)/Math.max(.001,v));
+      x=foot.x+u*f;y=foot.y+v*f;
+      node.style.setProperty('--a',Math.atan2(v,u)+'rad');
+    }else{
+      y-=p.bundle!=null?32/view.zoom:19;
+      if(Math.abs(x-foot.x)<35&&y>foot.y-75/view.zoom&&y<foot.y) y=foot.y-75/view.zoom;
     }
-    for(const p of SITES) {
-      if(p===goal||dist(p,s)>11||dist(p,s)<2||p.id==='home'&&!panned()) continue;
-      if(N.wolfHere(s,p)&&dist(p,s)<5) tag(p,'wolf','','warning',1.18,-.21);
-      else if(p.id==='plane'&&available(p)&&dist(p,s)<10) tag(p,'battery','','',.94,1.56);
-      else if(p.id==='home' || panned()&&available(p)) tag(p,p.model,'','',1.5,N.modelSide(p));
-    }
-    for(const k of Object.keys(s.caches)){
-      const [x,y]=k.split(',').map(Number);
-      if(dist({x,y},s)>0) tag(cacheAt(x,y),'cache','','goal',1);
-    }
-    const html=entries.join('');
-    if(html!==G.labels){box.innerHTML=html;G.labels=html;}
+    node.style.transform='translate3d('+x*scale+'px,'+y*scale+'px,0) translate(-50%,-50%)';
   }
   function popup(screen,title,ic,sub='',body='',actions='',sheet=false,tabs='') {
     stopWalk(false);
@@ -83244,115 +83496,108 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     $('hud').inert=$('dock').inert=$('tools').inert=false;
     log('screen','game'); refresh(); labels();
   }
-  function stopWalk(keep=true) {
-    releaseDrive();
-    G.walking=false; G.waitUntil=0;
-    if(!keep && !G.move && !G.path.length) G.target=null;
-    G.revHud='';
+  function stopWalk(){releaseDrive();}
+  function startSkis(){
+    const s=G.s;
+    if(!N.craft(s,'skis'))return homeScreen('bench');
+    N.rest(s);quiet();autoAim();center(true);G.face=-.35;
+    changed('craft','skis');close();
+    audio.play('build');burst('built',s,1340);
+    cue('built','skis','Лыжи надеты','По свежему снегу теперь на 50% дальше.',false,2580);
   }
-  function begin(to) {
-    if(!to || G.s.lost||G.s.fight) return;
-    if(G.move) {stopWalk(); return;}
-    center();
-    if(G.screen!=='game') close();
-    if(!dist(to,G.s)) return interact();
-    if(!N.passable(to)) {
-      const building=SITES.find(p=>p.x+N.modelSide(p)===to.x&&p.y===to.y);
-      if(building) return begin(building);
-      return toast('Здесь скалы. Выбери путь в обход.');
+  function repairMotor(){
+    const s=G.s;
+    if(!N.craft(s,'motor'))return homeScreen('bench');
+    N.rest(s);quiet();autoAim();center(true);G.face=-.35;
+    changed('craft','motor');close();audio.play('build');burst('built',s,1340);
+    cue('built','motor','Снегоход на ходу','Теперь можно везти ещё 10 кг.',false,2580);
+  }
+  function returnScreen(){
+    const s=G.s;
+    if(!home(s))return;
+    const sub='День '+s.day+' · пройдено '+N.km(s.today);
+    if(N.canCraft(s,'skis')){
+      const body='<div class="reward">'+icon('skis',69)+'<span><b>На 50% дальше по снегу</b><small>Километр за 40 минут вместо часа.</small></span></div>'+
+        '<div class="hint">'+icon('wood',26)+'Все три связки дома. К утру лыжи будут готовы.</div>';
+      return popup('return','Хватит на лыжи!','home',sub,body,btn('reward','Сделать лыжи и отдохнуть','action','skis'),true);
     }
-    const target=to.cache?to:at(to)||pos(to);
-    aim(target,true);
-    if(!G.path.length) return toast('Не пройти. Обойди скалы.');
-    G.walking=true; G.waitUntil=0;
-    log('input','route',key(to.x,to.y));
-    advance(time());
-  }
-  function advance(now,direct=null) {
-    if(!direct&&!G.path.length||G.s.fight||G.s.lost||G.screen!=='game') return stopWalk();
-    const s=G.s, step=direct||G.path.shift();
-    const ev=N.travel(s,step);
-    if(!ev){stopWalk(); return autoAim();}
-    const prevFace=G.face;
-    G.face=Math.atan2(ev.to.x-ev.from.x,ev.to.y-ev.from.y);
-    const ms=(G.prefs.reduced?165:ev.dt>=40?CFG.walkMS:CFG.rideMS)/G.speed;
-    G.move={...ev,at:now,ms,manual:!!direct,prevFace};
-    G.rev++;
-    save(); refresh();
-    fx('walk',ms,now); log('event','step',[s.x,s.y,clockText(s.time),ev.dt].join(','));
-    audio.play('step',{ms,surface:ev.surface,heavy:heavy(s),skis:s.gear.skis,motor:s.gear.motor});
-    for(const node of document.querySelectorAll('.when,.gauges')) node.classList.add('tick');
-    if(s.steps===1) cue('first','boot','Первый шаг','Целина · один час',false,1370);
-  }
-  function finish(now) {
-    const ev=G.move,s=G.s;
-    G.move=null;
-    audio.update(s);
-    if(ev.road) {
-      burst('road'); audio.play('road');
-      if(s.roads===1) cue('road','skis','Теперь здесь дорога','Снег утрамбован навсегда.');
+    if(!s.gear.motor&&N.canCraft(s,'motor')){
+      const body='<div class="reward">'+icon('motor',71)+'<span><b>25 минут на километр</b><small>Плюс 10 кг в багажнике. Груз больше не замедляет тебя.</small></span></div>'+
+        '<div class="hint">'+icon('done',24)+'Аккумулятор, 5 деталей и 3 связки дерева дома.</div>';
+      return popup('return','Можно ехать дальше','home',sub,body,btn('motor','Починить снегоход к утру','action','motor'),true);
     }
-    if(ev.noon) {
+    const delivered=Object.keys(PARTS).find(id=>s.delivered[id]);
+    const have=Object.keys(PARTS).filter(id=>s.stash[id]).length;
+    const job=N.goal(s);
+    let text=volume(s.delivered)?'<div class="kicker">Сдано на склад</div>'+resources(s.delivered):'<p>У печки можно отогреться и поесть.</p>';
+    const ready=Object.keys(GEAR).find(id=>N.canCraft(s,id));
+    if(ready)text+=btn('tab:bench','Сделать · '+GEAR[ready].name,'secondary spaced',ready);
+    else if(s.points)text+=btn('tab:skills','Выбрать навык · '+s.points,'secondary spaced','medal');
+    if(job.kind==='supply'){
+      const bits=['parts','wood'].map(k=>icon(k,24)+Math.min(s.stash[k]||0,GEAR.motor.cost[k])+' / '+GEAR.motor.cost[k]);
+      text+='<div class="buildlist">'+icon('motor',36)+'<span>Снегоход</span>'+bits.join('')+'</div>'+
+        '<div class="hint">'+icon('flag',22)+job.title+' · '+job.point.name+'</div>';
+    }else if(!s.won)text+='<div class="hint">'+icon(job.icon,26)+'Дальше · '+job.title.toLocaleLowerCase('ru')+'</div>';
+    const title=delivered?'Для маяка · '+have+' из 3':'Снова дома';
+    const early=s.time<CFG.noon&&s.food>CFG.meal;
+    const actions=early?btn('sleep','До утра','ghost','bed')+btn('more','Ещё выйти','action','boot'):
+      btn('home','Дом','ghost narrow')+btn('sleep','До утра','action','bed');
+    popup('return',title,'home',sub,text,actions,true);
+  }
+  function walkingEvent(ev,now){
+    const s=G.s;
+    if(s.steps>=G.stepSound){
+      G.stepSound=s.steps+CFG.footbeat[s.gear.motor?2:s.gear.skis?1:0];
+      audio.play('step',{ms:190,skis:s.gear.skis,heavy:heavy(s),motor:s.gear.motor,surface:ev.surface});
+    }
+    if(ev.road&&(!G.roadAt||now-G.roadAt>1800)){
+      G.roadAt=now;burst('road');audio.play('road');
+      if(s.roads<=CFG.printGap)cue('road','skis','Появилась дорога','Снег утрамбован навсегда.');
+    }
+    if(ev.noon){
       cue('noon','horn','Полуденный гудок',at(s)?.name||'Солнце в зените');
-      audio.play('horn',pos(s)); buzz([40,40,65]);
-      log('event','noon',s.today);
+      audio.play('horn',pos(s));buzz([40,40,65]);log('event','noon',N.km(s.today));
     }
-    if(ev.dusk && !home(s)) {
+    if(ev.dusk&&!home(s)){
       cue('dusk','moon','Солнце зашло','На морозе быстро уходит тепло.',true);
-      audio.play('night'); buzz(46);
+      audio.play('night');buzz(46);
     }
-    if(ev.hunger&&!ev.dusk&&!home(s)) cue('hungry','food','Хочется есть',s.bag.ration?'В рюкзаке есть паёк.':'Теперь холод сильнее.',true);
-    if(s.lost) {
-      stopWalk(); aim(null); return lostScreen();
+    if(ev.hunger&&!ev.dusk&&!home(s))cue('hungry','food','Хочется есть',s.bag.ration?'В рюкзаке есть паёк.':'Теперь холод сильнее.',true);
+    if(ev.picked.length){
+      for(const b of ev.picked)burst('wood',b);
+      audio.play('take');changed('found','wood');
+      const last=N.goal(s).kind==='back';
+      if(last) {
+        quiet();cue('loaded','bag','Рюкзак потяжелел','Развернись и иди по своим следам.',false,2380);
+        buzz([34,70,34]);
+      }
     }
-    if(s.fight) {
-      stopWalk(); aim(null); quiet(); audio.play('fight'); log('event','encounter',s.fight.site);
+    if(s.lost){stopWalk();quiet();return lostScreen();}
+    if(s.fight){
+      stopWalk();quiet();audio.play('fight');log('event','encounter',s.fight.site);
       return refresh(true);
     }
-    if(ev.returned) {
-      if(!ev.noon) quiet();
-      stopWalk(); aim(null);
-      audio.play('home'); burst('return');
-      log('event','returned',ev.returned.join(','));
-      return homeScreen('base');
+    if(ev.returned){
+      quiet();stopWalk();autoAim();
+      audio.play('home');burst('return');changed('returned',ev.returned.join(','));
+      return returnScreen();
+    }
+    if(ev.site&&available(byId[ev.site])){
+      audio.play('mark');buzz(18);
     }
     const wolf=nearby(s);
-    if(!wolf) G.lastWolf='';
-    const newWolf=wolf&&G.lastWolf!==wolf.id;
-    if(newWolf) {
-      G.lastWolf=wolf.id;
-      audio.play('howl');
-      if(!ev.noon) cue('wolf','wolf','Волчий след','Зверь сторожит припасы.',true);
+    if(!wolf)G.lastWolf='';
+    if(wolf&&G.lastWolf!==wolf.id){
+      G.lastWolf=wolf.id;audio.play('howl');
+      if(!ev.noon)cue('wolf','wolf','Волчий след','Зверь сторожит припасы.',true);
     }
-    const previous=s.log.findLast(v=>v.day<s.day);
-    if(previous && dist(s,previous)===0 && s.time<CFG.noon && !newWolf && !home(s) && G.markDay!==s.day) {
-      G.markDay=s.day;
-      audio.play('mark'); const label=previous.day===s.day-1?'Вчера здесь был полдень':'Здесь звучал гудок';
-      cue('oldTrail','flag',label,'Сегодня всего '+clockText(s.time),false,1990);
-    }
-    if(ev.manual){
-      // На уже опустевшем месте продолжаем шагать по старой дороге без модального окна.
-      const place=at(s);
-      if(firstSite() || place&&(available(place)||camp(s)||place.id==='beacon')) {
-        stopWalk();
-        if(G.screen==='game') interact();
-      }else if(ev.dusk||newWolf||ev.hunger&&!ev.noon||ev.noon&&s.day===1) stopWalk();
-      return;
-    }
-    if(G.path.length) {
-      if(ev.dusk||newWolf||ev.hunger&&!ev.noon||ev.noon&&s.day===1){
-        stopWalk();
-      }else if(G.walking){
-        const pause=ev.noon?830:s.steps===1?780:0;
-        G.waitUntil=ev.at+ev.ms+pause/G.speed;
+    if(s.day>1&&s.time<CFG.noon&&G.markDay!==s.day&&!wolf){
+      const previous=s.log.findLast(v=>v.day<s.day);
+      if(previous&&dist(s,previous)<.49&&!home(s)){
+        G.markDay=s.day;audio.play('mark');
+        cue('oldTrail','flag',previous.day===s.day-1?'Вчера здесь был полдень':'Здесь звучал гудок','Сегодня всего '+clockText(s.time),false,1990);
       }
-    }else{
-      stopWalk(); aim(null);
-      if(firstSite() || ev.site) {
-        if(G.screen==='game') interact();
-      } else autoAim();
     }
-    refresh();
   }
   function interact() {
     const s=G.s,p=at(s);
@@ -83362,17 +83607,8 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     bagScreen();
   }
   function afterLoot() {
-    const s=G.s;
-    if(at(s)?.id==='beacon' && signalReady(s)&&!s.won) aim(null);
-    else if(camp(s)&&signalReady(s)) aim(byId.beacon);
-    else aim(byId.home);
-    close();
-    if(!s.bag.ration && !s.food) return;
-    if(heavy(s) && !G.cue) {
-      const first=G.path[0];
-      if(first && N.floorType(s,s,first)===2) cue('load','sled','Укатанная дорога','Груз здесь не замедляет шаг.');
-      else cue('load','bag','Тяжёлый рюкзак','По следам идёшь как по целине.');
-    }
+    const s=G.s;autoAim();close();
+    if(heavy(s)&&s.food&&!G.cue)cue('load','bag','Тяжёлый рюкзак','По следам идёшь как по целине.');
   }
   function lootScreen() {
     const s=G.s,p=at(s),cache=firstSite(),id=p?.id,stock=s.stock[id]||{};
@@ -83423,7 +83659,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
         (n>1&&!usable?btn('drop:'+id+':'+n,'Все','mini soft'):''));
     }).join('');
     const gear=Object.keys(s.gear).map(id=>'<span class="token">'+icon(id)+GEAR[id].name+'</span>').join('');
-    const warmth=Math.ceil(s.heat),food=Math.floor(s.food/60)+' ч '+(s.food%60?s.food%60+' м':'');
+    const warmth=Math.ceil(s.heat),food=Math.floor(s.food/60)+' ч '+(Math.floor(s.food%60)?Math.floor(s.food%60)+' м':'');
     const text=stats([warmth,'Тепло'],[food,'Сытость'],[weight(s.bag)+' / '+capacity(s),'Килограммы'])+
     '<p class="tips">'+(s.gear.motor?'Снегоход везёт весь груз.':heavy(s)?'<b>Тяжело.</b> На следах шаг занимает столько же, сколько на целине.':'<b>Налегке.</b> С '+heavyLimit(s)+' кг груз замедлит шаг по следам.')+'</p>'+
     (itemRows?'<div class="list">'+itemRows+'</div>':'<p>В рюкзаке свободно. Запасы для пути можно взять на складе дома.</p>')+
@@ -83435,7 +83671,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
   function dropItem(id,n) {
     if(N.drop(G.s,id,n)){
       audio.play('drop'); changed('drop',id+' x'+n);
-      if(G.target) aim(G.target,G.guiding);
+      autoAim();
       if(!volume(G.s.bag)&&!home(G.s)) {close();toast('Тайник отмечен на карте.');}
       else bagScreen();
     }
@@ -83458,7 +83694,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       if(s.today) {
         text+='<h4>Дома в '+clockText(s.time)+'</h4>';
         if(volume(s.delivered)) text+='<div class="kicker">Сдано на склад</div>'+resources(s.delivered);
-        else text+='<p>Сегодня пройдено шагов · '+s.today+'</p>';
+        else text+='<p>Сегодня пройдено '+N.km(s.today)+'</p>';
       } else {
         text+='<p>Собери в долине три детали для сигнального маяка. Доставь их в зимовье и подай сигнал с перевала.</p>';
       }
@@ -83491,7 +83727,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
         const o=ITEMS[id];
         list+=row(id,o.name+' ×'+n,o.special?'Для маяка':o.kg+' кг за шт.',o.special?icon('done'):btn('take:'+id+':1:home','Взять','mini','',weight(s.bag)+o.kg>capacity(s)?'disabled':''));
       }
-      text+=list?'<div class="list">'+list+'</div>':'<p class="tips">На складе пусто. Дрова есть в старом сарае.</p>';
+      text+=list?'<div class="list">'+list+'</div>':'<p class="tips">На складе пусто. Дрова есть у сарая.</p>';
       buttons=btn('bag','Рюкзак · '+weight(s.bag)+' кг','ghost');
     }
     const label=s.today?'До утра':'В путь';
@@ -83501,12 +83737,11 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     popup('home',title,tab==='skills'?'medal':tab==='bench'?'bench':tab==='base'?'home':'cache','День '+s.day+' · '+clockText(s.time),text,buttons,true,tabbar);
   }
   function make(id,skill) {
-    if(!(skill?N.learn:N.craft)(G.s,id)) return;
+    if(!(skill?N.learn:N.craft)(G.s,id))return;
     const o=(skill?SKILLS:GEAR)[id];
-    changed(skill?'learn':'craft',id); aim(home(G.s)&&!G.s.today?objective():null);
-    close(); audio.play('build'); burst('built',G.s,1360);
-    cue('built',o.icon,o.name,skill?'Навык изучен':'Снаряжение готово');
-    if(G.s.today) aim(null);
+    changed(skill?'learn':'craft',id);autoAim();audio.play('build');burst('built',G.s,1360);
+    if(G.s.today){homeScreen('base');toast(o.name+' · готово');return;}
+    close();cue('built',o.icon,o.name,skill?'Навык изучен':'Снаряжение готово');
   }
   function sleep() {
     if(!N.rest(G.s)) return;
@@ -83540,7 +83775,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     const s=G.s;
     popup('win','Нас услышали!','beacon','Северный перевал · день '+s.day,
       '<p><b>«Зимовье, видим ваш огонь. Идём на посадку».</b></p><p>Над перевалом зажёгся свет. Теперь можно вернуться в долину и исследовать оставшиеся места.</p>'+
-      stats([s.day,'Дней'],[s.steps,'Шагов'],[s.roads,'Участков дорог']),
+      stats([s.day,'Дней'],[N.km(s.steps),'Пройдено'],[N.km(s.roads),'Дороги']),
       btn('map','Карта','ghost','map')+btn('close','Продолжить','action'),true);
   }
   function lostScreen(){
@@ -83564,7 +83799,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     if(s.lost) return lostScreen();
     if(act==='retreat'){
       G.face=Math.atan2(ret.to.x-ret.from.x,ret.to.y-ret.from.y);
-      G.move={...ret,at:time(),ms:CFG.walkMS}; G.walking=false;
+      G.move=null;
       cue('back','boot','Отступление','Волк остался у тайника.');
       return refresh(true);
     }
@@ -83579,20 +83814,20 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     const s=G.s;
     const rows=[...s.log].reverse().map(v=>{
       const spot=at(v)||SITES.reduce((a,b)=>dist(a,v)<dist(b,v)?a:b);
-      return '<div class="bookline"><b>День '+v.day+' · '+(dist(v,spot)?'рядом · ':'')+spot.name+'</b><small>Шагов к полудню · '+v.steps+'</small></div>';
+      return '<div class="bookline"><b>День '+v.day+' · '+(dist(v,spot)?'рядом · ':'')+spot.name+'</b><small>К полудню пройдено '+N.km(v.steps)+'</small></div>';
     }).join('');
-    const body=stats([s.today,'Шаги сегодня'],[s.roads,'Дороги'],[Object.keys(s.visits).length,'Открытия'])+
+    const body=stats([N.km(s.today),'Сегодня'],[N.km(s.roads),'Дороги'],[Object.keys(s.visits).length,'Открытия'])+
       '<p>Гудок звучит в полдень, солнце садится в 18:00. После заката голод и холод особенно опасны.</p>'+
       '<h3>Где застал гудок</h3>'+(rows||'<p class="tips">Первая отметка появится в полдень.</p>')+
-      (s.lastStep?'<h3>Последний шаг</h3><div class="hint">'+icon('boot')+s.lastStep+' мин · '+(heavy(s)?'С грузом':'Налегке')+'</div>':'');
+      (s.lastStep?'<h3>Темп</h3><div class="hint">'+icon('boot')+s.lastStep+' мин/км · '+(heavy(s)?'С грузом':'Налегке')+'</div>':'');
     popup('journal','Полевой журнал','book','День '+s.day+' · '+clockText(s.time),body,btn('help','Правила','ghost')+btn('close','К игре','action'));
   }
   function help(){
     const body='<div class="list">'+
-      row('boot','Иди к сараю','Тяни рукоятку или веди пальцем по снегу. Отпусти, чтобы остановиться. Касание стрелки даёт один шаг. На клавиатуре работают WASD и стрелки.')+
-      row('map','Осмотрись','Двумя пальцами можно двигать камеру и менять масштаб. На компьютере используй колесо мыши. На карте можно выбрать автоматический маршрут.')+
-      row('horn','Прислушайся к гудку','Время движут только шаги. В полдень гудит зимовье, в 18:00 темнеет.')+
-      row('skis','Возвращайся по следам','Без снаряжения шаг по целине занимает час, налегке по следам — полчаса. Четыре прохода оставляют постоянную дорогу. Свежие следы заметает за ночь.')+
+      row('boot','Собери дерево для лыж','Коснись снега и тяни в любую сторону. Чем дальше сдвинешь палец, тем быстрее пойдёшь. Отпустишь — остановишься. Подойди к трём связкам и отнеси их домой.')+
+      row('map','Осмотрись','На карте выбери цель и нажми «Отметить». Стрелка укажет направление. Щипок меняет масштаб. На компьютере работают WASD, стрелки и колесо мыши.')+
+      row('horn','Прислушайся к гудку','Пока стоишь, время тоже стоит. Красные вешки за домом стоят через километр. В полдень гудит зимовье, в 18:00 темнеет.')+
+      row('skis','Возвращайся по следам','Километр пешком по целине занимает час, налегке по следам — полчаса. Четыре прохода оставляют постоянную дорогу. Свежие следы заметает за ночь.')+
       row('bag','Оставь лишнее','Тяжёлый груз замедляет на следах. Оставь его в снегу и вернись за флажком. Утром запасы на местах не появятся снова.')+
       row('food','Согрейся','Когда голоден, быстрее теряешь тепло. Помогут паёк и чай. В зимовье и приюте можно переночевать.')+
       row('medal','Исследуй долину','За возвращение из нового места получишь очко навыка. Сдай находки на склад, сделай лыжи и сани.')+
@@ -83625,7 +83860,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       list.map(([k,a,b,ic,open])=>btn('demo:'+k,icon(ic,32)+'<span><b>'+a+'</b><small>'+b+'</small></span>'+icon(open||G.prefs.unlockAll?'go':'lock'),'row','',''+(open||G.prefs.unlockAll?'':'disabled'))).join('')+'</div>',btn('menu','Назад','ghost'));
   }
   function cleanTransition() {
-    G.move=G.deferred=G.finale=null; $('hud').hidden=false; stopWalk(); center(true); G.bursts=[]; G.lastWolf=''; G.face=-.35;
+    G.move=G.finale=null; G.job=null; G.stepSound=G.roadAt=G.saveAt=0; $('hud').hidden=false; stopWalk(); center(true); G.bursts=[]; G.lastWolf=''; G.face=-.35;
     G.view.lastShape=''; G.view.culled=''; G.markDay=0; G.rev++; G.revHud=''; quiet();
   }
   // Примерочные состояния не попадают в реальную партию. Возврат и перезагрузка
@@ -83637,20 +83872,25 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       const path=route(s,byId[id]); if(omit) path.length=Math.max(0,path.length-omit);
       for(const to of path) N.travel(s,to);
     }
-    if(kind==='plane'||kind==='night') {
-      walkTo('plane');N.take(s,'battery');N.take(s,'tea');
-      if(kind==='night') walkTo('home',4);
+    if(kind!=='trail'){
+      walkTo('shed');walkTo('home');N.craft(s,'skis');N.rest(s);
+    }
+    if(['plane','night','loot','lose'].includes(kind)) {
+      walkTo('plane');
+      if(kind!=='loot'){N.take(s,'battery');N.take(s,'tea');}
+      if(kind==='night'){
+        s.time=CFG.dusk+5;s.food=0;s.heat=69;walkTo('home',7);
+      }
+      if(kind==='lose'){s.heat=.23;N.move(s,0,.37);}
     }
     if(kind==='wolf'||kind==='fight'){
-      s.gear.skis=true;s.bag.flare=1; walkTo('light',kind==='wolf'?3:0);
+      s.stash.battery=1;s.bag.flare=1; walkTo('light',kind==='wolf'?3:0);
     }
     if(kind==='beacon'||kind==='win'){
       s.gear={motor:true,coat:true,skis:true,sled:true};
       s.stash={battery:1,wire:1,lens:1}; walkTo('lodge'); N.rest(s);
       if(kind==='win'){walkTo('beacon');N.signal(s);}
     }
-    if(kind==='loot'){ walkTo('shed'); }
-    if(kind==='lose'){walkTo('plane'); N.take(s,'battery'); walkTo('home');}
     autoAim(); if(kind==='wolf') aim(byId.light);
     changed('demo',kind); close();
     if(kind==='loot') lootScreen();
@@ -83669,7 +83909,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
   function openMap(target) {
     if(G.s.fight||G.s.lost) return;
     const s=G.s;
-    G.selected=target||G.target||(home(s)?objective():byId.home);
+    G.selected=target||G.target||objective()||byId.home;
     const tabs='<div class="mapkit">'+kitLinks()+'</div>';
     popup('map','Карта долины','map',s.won?'Маяк зажжён':'Доставь три детали в зимовье',
       '<div id="atlas"></div>','<div id="mapCaption"></div>',false,tabs);
@@ -83678,16 +83918,15 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
   N.selectCell=p=>dispatch('pick:'+p.x+':'+p.y);
   function redrawMap() {
     if(!$('atlas')) return;
-    const old=G.selected; let item=old?.cache?old:at(old)||old;
-    const s=G.s,p=at(item),inPlace=!dist(item,s);
-    const text=item.cache?'Тайник':p?.name||'Отметка';
+    const s=G.s,item=G.selected,p=N.siteIndex[key(item.x,item.y)],inPlace=reached(item);
+    const text=item.cache?'Тайник':item.bundle!=null?'Связка дерева':p?.name||'Отметка';
     const table=item.cache?s.caches[key(item.x,item.y)]:s.stock[p?.id];
-    const sub=item.cache?'Груз под флажком':p?.id==='home'?'Печь, склад, верстак':
+    const sub=item.cache?'Груз под флажком':item.bundle!=null?'Подбери на ходу':p?.id==='home'?'Печь, склад, верстак':
       p?.id==='beacon'?(signalReady(s)?'Маяк готов':'Вышка спасателей'):
-      p?.model==='lodge'?'Можно переночевать':p&&!volume(table)?'Пусто':
-      Object.keys(table||{}).map(k=>ITEMS[k].name).join(' · ')||'В пути';
+      p?.model==='lodge'?'Можно переночевать':p?.id==='shed'&&s.bundles.some(Boolean)?'Дерево по дороге к сараю':p&&!volume(table)?'Пусто':
+      Object.keys(table||{}).map(k=>ITEMS[k].name).join(' · ')||'Снег';
     $('mapCaption').innerHTML='<div class="strip"><span><b>'+text+'</b><small>'+sub+'</small></span>'+
-      btn('mapGo',inPlace?'Открыть':'Идти','action',inPlace?'go':'boot')+'</div>';
+      btn('mapGo',inPlace?'Открыть':'Отметить','action',inPlace?'go':'flag')+'</div>';
     N.drawChart($('atlas'),s,G.selected);
   }
   function need(id) {
@@ -83695,6 +83934,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     let k=Object.keys(g.cost).find(k=>(s.stash[k]||0)<g.cost[k]);
     if(g.need&&!s.stash[g.need]) return openMap(partLocation(s,g.need));
     if(!k) return;
+    if(k==='wood'&&s.bundles.some(Boolean))return openMap(N.BUNDLES.find(b=>s.bundles[b.bundle]));
     const sources=SITES.filter(p=>s.stock[p.id][k]).sort((a,b)=>dist(a,s)-dist(b,s));
     for(const [where,bag] of Object.entries(s.caches)) if(bag[k]){
       const [x,y]=where.split(',').map(Number); sources.push(cacheAt(x,y));
@@ -83702,6 +83942,12 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     if(sources.length) openMap(sources[0]); else toast('Проверь свой рюкзак.');
   }
   function goto(screen){
+    if(screen==='return'){
+      demo('trail');const s=G.s;
+      for(const to of route(s,byId.shed))N.travel(s,to);
+      for(const to of route(s,byId.home)){if(N.travel(s,to)?.returned)break;}
+      return returnScreen();
+    }
     if(screen==='game') return close();
     if(screen==='menu') return menu();
     if(screen==='map') return openMap();
@@ -83724,44 +83970,48 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     if(G.finale) { if(act==='skip') victory(); return; }
     if(s.lost&&act!=='rescue') return lostScreen();
     log('input','button',type);
-    if(!['wolf','follow','stop','take','all','mute','sleep'].includes(act)) audio.play('ui');
+    if(!['wolf','stop','take','all','mute','sleep'].includes(act)) audio.play('ui');
     if(act==='close'){
       if(G.screen==='loot') return afterLoot();
       if(G.screen==='home'&&!s.today) autoAim();
       return close();
     }
-    if(act==='stop') { stopWalk(); return refresh(true); }
-    if(G.move) {
-      // Ход уже оплачен. Пауза не отменяет клетку и не начинает вторую.
-      G.deferred=type; stopWalk(); return;
-    }
-    if(G.walking) stopWalk();
-    if(act==='point') return begin(s.caches[key(a,b)]?cacheAt(+a,+b):{x:+a,y:+b});
-    if(act==='follow') return begin(G.target);
-    if(act==='toward') return begin(byId[a]);
+    stopWalk();
+    if(act==='stop')return refresh(true);
+    if(act==='unpin'){autoAim();return refresh(true);}
+    if(act==='toward'){aim(byId[a]);return refresh(true);}
     if(act==='center'){center(true);return;}
+    if(act==='reward')return startSkis();
+    if(act==='motor')return repairMotor();
+    if(act==='pickup'){
+      if(!N.take(s,a,+c,b))return interact();
+      audio.play('take');burst('take');changed('take',a);autoAim();quiet();
+      const next=N.goal(s);
+      cue('load',a,ITEMS[a].name+(+c>1?' ×'+c:'')+' в рюкзаке',next.kind==='back'?'Вернись в зимовье с добычей.':next.title);
+      return refresh(true);
+    }
     if(act==='loot') return interact();
     if(act==='tab') return homeScreen(a);
-    if(act==='more'){aim(objective());return close();}
+    if(act==='more'){autoAim();return close();}
     if(act==='map'){
       if(s.fight) return toast('Сначала отойди от волка.');
       return openMap();
     }
     if(act==='pick'){
-      const q=at({x:+a,y:+b});
+      const q=N.siteIndex[key(+a,+b)];
       G.selected=c==='cache'?cacheAt(+a,+b):q||{x:+a,y:+b};
       return redrawMap();
     }
     if(act==='locate'){
-      const dest=partLocation(s,a);
+      const dest=s.bag[a]?byId.home:partLocation(s,a);
       const target=dest.model==='cache'?cacheAt(dest.x,dest.y):dest;
       if(G.screen==='map'){G.selected=target;return redrawMap();}
       return openMap(target);
     }
     if(act==='mapGo'){
-      const p=G.selected;close(); center(true);
-      if(!dist(s,p)) return interact();
-      return begin(p);
+      const p=G.selected;aim(p);close();
+      if(reached(p))return interact();
+      return refresh(true);
     }
     if(act==='take') return takeItem(a,+b,c);
     if(act==='all') return takeAll();
@@ -83769,7 +84019,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     if(act==='drop') return dropItem(a,+b);
     if(act==='use'){
       if(N.useItem(s,a)) {
-        changed('use',a); audio.play('eat'); burst('meal'); if(G.target) aim(G.target,G.guiding); bagScreen();
+        changed('use',a); audio.play('eat'); burst('meal'); if(G.screen==='bag')bagScreen();else{quiet();cue('use',a,a==='tea'?'Стало теплее':'Ты поел');refresh(true);}
       }else toast(a==='tea'?'Ты уже согрелся.':'Ты уже сыт.');
       return;
     }
@@ -83814,150 +84064,127 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     if(e.target!==overlay||G.s.lost) return;
     dispatch('close');
   });
-  const canvasPoint=e=>{
-    const r=field.getBoundingClientRect();
-    return {x:(e.clientX-r.left)/view.scale,y:(e.clientY-r.top)/view.scale};
-  };
-  function zoomTo(z) {
-    view.zoom=clamp(.65,z,1.66);G.labels='';
+  const zoomTo=z=>{view.zoom=clamp(.731,z,1.56);};
+  const canWalk=()=>G.screen==='game'&&!G.s.lost&&!G.s.fight&&!G.paused;
+  // Физика считает из абсолютного времени. Меняем направление ровно в
+  // момент ввода, не накапливая запоздалые шаги после отпускания пальца.
+  const quantum=1000/CFG.hz;
+  function walkUntil(now){
+    if(!steering||!canWalk())return;
+    if(now<steering.next)return;
+    const s=G.s;
+    if((now-steering.next)*G.speed>quantum*CFG.maxTicks)steering.next=now;
+    while(steering&&steering.next<=now&&canWalk()){
+      const {x,y,next}=steering;
+      steering.next+=quantum/G.speed;
+      const a=Math.atan2(x,y)-G.face;
+      G.face+=Math.atan2(Math.sin(a),Math.cos(a))*(G.prefs.reduced?1:1-Math.exp(-quantum/CFG.turnMS));
+      // Около предмета оставляем чуть больше времени, чтобы отпустить
+      // стик. На выходе из круга скорость сразу возвращается.
+      const dest=G.job?.point;
+      const approach=dest&&['part','supply','camp','end','pin'].includes(G.job.kind)&&
+        (dest.x-s.x)*x+(dest.y-s.y)*y>0;
+      const near=approach?clamp(0,(CFG.reach+.39-dist(dest,s))/.55,1):0;
+      const ev=N.stride(s,x,y,(1-near*(1-CFG.targetHelp))/CFG.hz);
+      G.move=ev;
+      if(ev)walkingEvent(ev,next);
+    }
+    if(G.move&&now>G.saveAt){G.saveAt=now+620;save();}
   }
-  function zoomStart(){
-    const [a,b]=[...fingers.values()];
-    return Math.hypot(a.x-b.x,a.y-b.y)||1;
-  }
-  function direction(x,y) {
-    return Math.abs(x)>Math.abs(y)?(x<0?3:1):(y<0?0:2);
-  }
-  function showDrive(dir) {
-    const [x,y]=N.DIRS[dir]||[0,0];
-    stick.classList.toggle('held',dir!=null);
-    stick.style.setProperty('--dx',x*53+'%');
-    stick.style.setProperty('--dy',y*53+'%');
-    for(const node of stick.querySelectorAll('button'))node.classList.toggle('pressed',Number(node.dataset.dir)===dir);
+  function showDrive(x=0,y=0,p){
+    if(p){stick.style.left=p.ox+'px';stick.style.top=p.oy+'px';}
+    else {stick.style.left='';stick.style.top='';}
+    stick.style.setProperty('--dx',x+'px');stick.style.setProperty('--dy',y+'px');
+    stick.classList.toggle('held',!!p||!!steering);
+    $('lesson').hidden=G.screen!=='game'||G.s.steps>.05||!!steering||!!p;
   }
   function neutral(){
-    if(!steering)return;
-    steering=null;showDrive(null);
+    if(steering)save();
+    steering=null;G.move=null;
   }
   function releaseDrive(){
     neutral();
-    heldKeys.clear(); fingers.clear();pinch=null;
+    const ids=[...fingers.keys()];
+    fingers.clear();pinch=null;heldKeys.clear();showDrive();
+    for(const id of ids)try{if(field.hasPointerCapture(id))field.releasePointerCapture(id);}catch{}
   }
-  function manualStep(dir,now){
-    if(G.move||G.screen!=='game'||G.s.fight||G.s.lost||G.paused||G.deferred) return;
-    const [dx,dy]=N.DIRS[dir],s=G.s,step={x:s.x+dx,y:s.y+dy};
-    if(!N.passable(step)) {
-      if(steering?.blocked) return;
-      if(steering)steering.blocked=true;
-      const wall=SITES.find(p=>p.x+N.modelSide(p)===step.x&&p.y===step.y);
-      if(wall&&wall===at(s)) {
-        releaseDrive();interact();return;
-      }
-      toast(!N.inside(step)?'Край долины':wall?'Обойди строение':'Обойди скалу',875);
-      buzz(16);return;
+  function steer(x,y,source,now){
+    if(!canWalk())return;
+    const mag=Math.hypot(x,y);
+    if(mag<.00001){neutral();return;}
+    if(!steering){
+      log('input','walk',source==='keys'?'keyboard':'stick');
+      steering={next:now+quantum/G.speed};
     }
-    G.walking=false; G.waitUntil=0;
-    if(G.target||G.path.length) aim(null);
-    if(view.pan.x||view.pan.y)center();
-    advance(now,step);
+    steering.x=x/Math.max(1,mag);
+    steering.y=y/Math.max(1,mag);
+    steering.source=source;
   }
-  function steer(dir,source,now=time()){
-    if(dir===steering?.dir&&source===steering.source)return;
-    if(G.screen!=='game'||G.s.fight||G.s.lost||G.paused)return;
-    G.walking=false; G.waitUntil=0;
-    steering={source,dir}; showDrive(dir);
-    log('input','walk',dir);
-    manualStep(dir,now);
-  }
-  function fieldDir(p) {
-    const here=view.project(G.s.x,G.s.y,.4);
-    return direction(p.x-here.x,p.y-here.y);
-  }
-  function midpoint(){
-    const [a,b]=[...fingers.values()];
-    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+  function pinchSize(){
+    const [a,b]=fingers.values();return Math.max(12,Math.hypot(a.x-b.x,a.y-b.y));
   }
   function pointerDown(e){
-    const handle=e.currentTarget===stick;
-    if(e.button!==0||!handle&&e.target.closest('button')||G.screen!=='game'||G.s.fight||G.s.lost||G.paused) return;
-    const point=canvasPoint(e),stop=!!(G.walking||G.move&&!G.move.manual);
-    if(stop) stopWalk();
-    const p={...point,start:point,handle,stop,pending:handle?null:view.pick(point.x,point.y),at:time(),drift:false};
-    fingers.set(e.pointerId,p);
-    try{e.currentTarget.setPointerCapture(e.pointerId);}catch{}
-    if(fingers.size>1) {
-      neutral();heldKeys.clear();
-      pinch={span:zoomStart(),zoom:view.zoom,mid:midpoint(),pan:{...view.pan}};
-      for(const row of fingers.values())row.pinched=true;
-    }else if(handle){
-      const r=stick.getBoundingClientRect();
-      const ctr=canvasPoint({clientX:r.left+r.width*.5,clientY:r.top+r.height*.5});
-      const dx=p.x-ctr.x,dy=p.y-ctr.y;
-      if(Math.hypot(dx,dy)*view.scale>=r.width*.204) {
-        p.start=ctr;p.drift=true;steer(direction(dx,dy),e.pointerId);
-      }
+    if(e.button!==0||!canWalk()||fingers.has(e.pointerId))return;
+    e.preventDefault();
+    const r=field.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    try{field.setPointerCapture(e.pointerId);}catch{}
+    fingers.set(e.pointerId,{x,y,ox:x,oy:y,left:r.left,top:r.top});
+    heldKeys.clear();neutral();
+    if(fingers.size>1){
+      for(const p of fingers.values())p.pinched=true;
+      pinch={size:pinchSize(),zoom:view.zoom};showDrive();return;
     }
+    showDrive(0,0,fingers.get(e.pointerId));
   }
   function pointerMove(e) {
     const p=fingers.get(e.pointerId);
-    if(!p) return;
-    Object.assign(p,canvasPoint(e));
-    if(fingers.size>1&&pinch) {
-      zoomTo(pinch.zoom*pinch.span/zoomStart());
-      const center=midpoint(),dx=center.x-pinch.mid.x,dy=center.y-pinch.mid.y;
-      const scale=.014*view.zoom, [l,r,t,b]=CFG.bounds;
-      view.pan.x=clamp(l-G.s.x,pinch.pan.x-(dx+dy*.201)*scale,r-G.s.x);
-      view.pan.y=clamp(t-G.s.y,pinch.pan.y-(dy*1.41-dx*.116)*scale,b-G.s.y);
-      return;
-    }
+    if(!p||!canWalk())return;
+    e.preventDefault();
+    const now=time();
+    walkUntil(now);
+    if(!canWalk()||!fingers.has(e.pointerId))return;
+    p.x=e.clientX-p.left; p.y=e.clientY-p.top;
+    if(fingers.size>1&&pinch){zoomTo(pinch.zoom*pinch.size/pinchSize());return;}
     if(p.pinched)return;
-    const dx=p.x-p.start.x,dy=p.y-p.start.y,len=Math.hypot(dx,dy)*view.scale;
-    if(p.hold&&!p.handle&&len<CFG.tapPX)return;
-    if(len<(p.drift?CFG.tapPX*.65:CFG.tapPX)) {
-      if(p.drift&&steering?.source===e.pointerId)neutral();
-      return;
+    let dx=p.x-p.ox,dy=p.y-p.oy;
+    const n=Math.hypot(dx,dy),max=CFG.stickPX;
+    // Если большой палец ушёл дальше края, база следует за ним. Чтобы
+    // повернуть обратно, не нужно тянуться через весь экран.
+    if(n>max){
+      dx*=max/n;dy*=max/n;p.ox=p.x-dx;p.oy=p.y-dy;
     }
-    p.drift=true;p.hold=false;
-    steer(direction(dx,dy),e.pointerId);
+    const gain=clamp(0,(n-CFG.deadPX)/(max-CFG.deadPX),1)/Math.max(1,Math.min(n,max));
+    steer(dx*gain,dy*gain,e.pointerId,now);
+    showDrive(dx,dy,p);
   }
   function pointerEnd(e) {
-    const p=fingers.get(e.pointerId);
-    if(!p) return;
+    if(!fingers.has(e.pointerId))return;
+    if(e.type==='pointerup')walkUntil(time());
     fingers.delete(e.pointerId);
     if(steering?.source===e.pointerId)neutral();
-    if(fingers.size<2) {
-      pinch=null;
-      if(p.pinched&&!panned())center();
-    }
-    if(e.type!=='pointerup'||p.pinched||p.stop||p.drift||p.hold||p.handle||G.screen!=='game') return;
-    const end=canvasPoint(e), dx=end.x-p.start.x,dy=end.y-p.start.y;
-    if(Math.hypot(dx,dy)*view.scale>CFG.tapPX) return manualStep(direction(dx,dy),time());
-    if(p.pending&&!dist(p.pending,G.s)) return interact();
-    if(p.pending && dist(p.pending,G.s)===1) return manualStep(direction(p.pending.x-G.s.x,p.pending.y-G.s.y),time());
-    // Тап в направлении на снегу — тоже один шаг. Дальний ход требует явного выбора.
-    if(p.y>view.horizon)manualStep(fieldDir(p),time());
+    if(fingers.size<2)pinch=null;
+    showDrive();
   }
-  for(const node of [field,stick]) {
-    node.addEventListener('pointerdown',pointerDown);
-    node.addEventListener('pointermove',pointerMove);
-    node.addEventListener('pointerup',pointerEnd);
-    node.addEventListener('pointercancel',pointerEnd);
-    node.addEventListener('lostpointercapture',pointerEnd);
-  }
-  stick.addEventListener('click',e=>{
-    const button=e.target.closest('button[data-dir]');
-    if(e.detail===0&&button){gesture();manualStep(+button.dataset.dir,time());}
-  });
+  field.addEventListener('pointerdown',pointerDown);
+  field.addEventListener('pointermove',pointerMove);
+  field.addEventListener('lostpointercapture',pointerEnd);
+  for(const name of ['pointerup','pointercancel'])window.addEventListener(name,pointerEnd,{capture:true});
+  field.addEventListener('contextmenu',e=>e.preventDefault());
   const keyDirs={ArrowUp:0,KeyW:0,ArrowRight:1,KeyD:1,ArrowDown:2,KeyS:2,ArrowLeft:3,KeyA:3};
-  document.addEventListener('keyup',e=>{
-    if(!heldKeys.delete(e.code)||steering?.source!=='keys')return;
-    if(!heldKeys.size)neutral();
-    else steer([...heldKeys.values()].pop(),'keys');
-  });
+  function keys(){
+    if(fingers.size)return;
+    const now=time();
+    walkUntil(now);
+    let x=0,y=0;
+    for(const dir of new Set(heldKeys.values())){x+=N.DIRS[dir][0];y+=N.DIRS[dir][1];}
+    const k=CFG.stickPX/Math.max(1,Math.hypot(x,y));
+    steer(x,y,'keys',now);showDrive(x*k,y*k);
+  }
+  window.addEventListener('keyup',e=>{if(heldKeys.delete(e.code))keys();});
   window.addEventListener('blur',releaseDrive);
   field.addEventListener('wheel',e=>{
     e.preventDefault();
-    if(!G.s.fight&&G.screen==='game') zoomTo(view.zoom*Math.exp(e.deltaY*.00109));
+    if(!G.s.fight&&G.screen==='game')zoomTo(view.zoom*Math.exp(e.deltaY*.00109));
   },{passive:false});
   document.addEventListener('keydown',e=>{
     if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches('input')) return;
@@ -83965,7 +84192,6 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     const k=e.code,dir=keyDirs[k];
     const trigger={KeyM:'menu',KeyB:'bag',KeyQ:'map',KeyH:'toward:home',KeyJ:'journal',KeyC:'center'}[k];
     if(dir===undefined&&!trigger&&!['Escape','Space','Enter','KeyE','Digit1','Digit2','Digit3','Digit4'].includes(k)) return;
-    if((e.key===' '||e.key==='Enter')&&e.target.matches('#stick button'))return;
     e.preventDefault();
     if(e.repeat) return;
     gesture();
@@ -83980,37 +84206,19 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
       if(id==='menu')menu();else if(id)combat(id);return;
     }
     if(dir!==undefined) {
-      heldKeys.set(k,dir);
-      steer(dir,'keys');
-    }else if(trigger) dispatch(trigger);
-    else if(k==='Escape') dispatch(G.walking?'stop':'menu');
-    else if(k==='KeyE') { if(!G.move)interact(); }
-    else if(['Space','Enter'].includes(k)){
-      if(G.walking||G.move)return stopWalk();
-      if(firstSite()||at(G.s))interact();else bagScreen();
+      if(!fingers.size){heldKeys.set(k,dir);keys();}
+    }else if(trigger)dispatch(trigger);
+    else if(k==='Escape')dispatch(steering?'stop':'menu');
+    else if(['Space','Enter','KeyE'].includes(k)){
+      stopWalk();
+      const near=$('dock').querySelector('.near button');
+      if(near)near.click();else interact();
     }
   });
 
   function tick(now) {
-    if(G.finale&&now>G.finale.at+G.finale.ms) victory();
-    if(G.move && now>=G.move.at+G.move.ms){
-      finish(now);
-      if(G.deferred) {
-        const action=G.deferred;G.deferred=null;
-        if(!G.s.lost&&!G.s.fight&&G.screen==='game') dispatch(action);
-      }
-    }
-    if(G.walking&&!G.move&&now>=G.waitUntil) advance(now);
-    if(!steering&&fingers.size===1&&!G.move){
-      const [id,p]=fingers.entries().next().value;
-      if(!p.pinched&&!p.handle&&!p.stop&&!p.drift&&!p.hold&&p.y>view.horizon&&now-p.at>=CFG.holdMS){
-        const here=view.project(G.s.x,G.s.y,.4);
-        if(Math.hypot(p.x-here.x,p.y-here.y)>38) {
-          p.hold=true; steer(fieldDir(p),id,now);
-        }
-      }
-    }
-    if(!G.move&&steering&&!steering.blocked) manualStep(steering.dir,now);
+    if(G.finale&&now>G.finale.at+G.finale.ms)victory();
+    walkUntil(now);
     if(G.battleFx&&now>=G.battleFx.until) G.battleFx=null;
     if(G.cueEnd&&now>=G.cueEnd){$('cue').hidden=true;G.cueEnd=0;G.cue='';}
     if(G.toastEnd&&now>=G.toastEnd){toastNode.hidden=true;G.toastEnd=0;}
@@ -84038,7 +84246,7 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
     if(G.paused){save();stopWalk();}
     audio.pause(G.paused);log('event',G.paused?'pause':'resume');
   });
-  window.addEventListener('pagehide',save);
+  window.addEventListener('pagehide',()=>{releaseDrive();save();});
   let resizeTimer=0;
   const refit=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(fit,138);};
   new ResizeObserver(refit).observe(field);
@@ -84056,17 +84264,26 @@ window.NS.musicAssets={"Home":"data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAA
   refresh(true);paint(time());
   log('event','boot',view.renderer.cpu?'cpu':'webgl2');
   const state=()=>({...clone(G.s),screen:G.screen,timeText:clockText(G.s.time),win:G.s.won,lose:!!G.s.lost,renderer:view.renderer.cpu?'cpu':'webgl2',
-    walking:!!(G.walking||G.move),direction:steering?.dir??null,goal:G.target?.id||null,remaining:G.path.length,
+    walking:!!G.move,direction:steering?{x:steering.x,y:steering.y}:null,goal:G.job?.point?.id||null,mission:clone(G.job),
     mass:weight(G.s.bag),limit:capacity(G.s),heavy:heavy(G.s),music:audio.snapshot(),demo:!!G.rehearsal,unlockAll:G.prefs.unlockAll});
   window.NOON_SIGNAL={
     G,core:N,state,play(n=1){demo(['trail','plane','wolf','night','beacon'][n-1]||'trail');return state();},
-    drive(sec){
-      const before=time(),ms=clamp(0,Number(sec)*1000||0,180000);
-      for(let d=0;d<ms;d+=20)tick(before+d);
-      G.offset+=ms; tick(time());paint(time());return state();
+    // Ручные прогоны используют те же события и физику. Синтетическая
+    // шкала времени не зависит от того, сколько заняла отрисовка теста.
+    manual(on=true){
+      if(on)G.virtual=time();
+      else if(G.virtual!=null){G.offset=G.virtual-performance.now();G.virtual=null;}
+    },
+    drive(sec,draw=true){
+      const virtual=G.virtual!=null,before=time(),ms=clamp(0,Number(sec)*1000||0,180000);
+      for(let d=0;d<ms;d+=20){G.virtual=before+d;tick(time());}
+      G.virtual=before+ms;tick(time());
+      if(draw)paint(time());else {refresh();audio.update(G.s);}
+      if(!virtual)this.manual(false);
+      return state();
     },
     speed(x){return G.speed=clamp(.5,Number(x)||1,4);},
-    tap(x,y){begin(typeof x==='string'?byId[x]:{x,y});return state();},
+    tap(x,y){aim(typeof x==='string'?byId[x]:{x,y});refresh();return state();},
     goto(screen){goto(screen);refresh();return G.screen;},reset,
     act(type){dispatch(type);refresh();return state();},
     unlockAll(on=true){G.prefs.unlockAll=!!on;save();if(G.screen==='menu')menu();return !!G.prefs.unlockAll;},
